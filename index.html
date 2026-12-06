@@ -8,8 +8,8 @@
 <meta name="description" content="JLPT 日本語能力試驗考前練習（五個級數都能切換）：照正式時間的完整模考和粗估分數、每天的間隔複習，加上文字語彙、文法、讀解、聽解（瀏覽器語音）、單字卡、文法速查和錯題本，每題附中文翻譯與解析。自編練習題，非官方試題。">
 <meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="favicon.svg?v=20261122b" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261122b">
+<link rel="icon" href="favicon.svg?v=20261206a" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261206a">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="日檢衝刺">
 <link rel="canonical" href="https://kungmengchien.uk/jlpt-review/">
@@ -18,7 +18,7 @@
 <meta property="og:title" content="日檢 JLPT 考前衝刺">
 <meta property="og:description" content="五個級數都能切換。完整模考照正式時間倒數、交卷估分數，每天有複習卡片和弱點練習；每題附中文解析，手機就能練，沒網路也能用。自編練習題，非官方試題。">
 <meta property="og:url" content="https://kungmengchien.uk/jlpt-review/">
-<meta property="og:image" content="https://kungmengchien.uk/jlpt-review/og.png?v=20261127a">
+<meta property="og:image" content="https://kungmengchien.uk/jlpt-review/og.png?v=20261206a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -112,7 +112,7 @@ body [lang="ja"]{font-family:var(--f-jp)}
 a{color:var(--print)}
 
 /* Ruby: furigana can be switched on and off for questions; explanations always show it */
-ruby{ruby-position:over}
+ruby{ruby-position:over;ruby-align:center}
 rt{font-size:.5em;font-family:var(--f-jp);letter-spacing:0;color:var(--muted)}
 html:not(.furi) .fz rt{display:none}
 .tg{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
@@ -123,6 +123,8 @@ html:not(.furi) .fz rt{display:none}
 
 /* Masthead */
 .mast-band{display:flex;justify-content:space-between;gap:12px;background:var(--print);color:var(--sheet);font-family:var(--f-form);font-weight:600;letter-spacing:.1em;font-size:14px;padding:6px 16px}
+.mast-band{flex-wrap:wrap;row-gap:2px}
+.mast-band span{white-space:nowrap}
 .mast-body{padding:18px 16px 16px;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
 .deco{display:flex;gap:6px;margin-bottom:12px}
 .deco i{width:24px;height:24px;border:1.5px solid var(--print);border-radius:50%;display:grid;place-items:center;font:600 11px/1 var(--f-num);font-style:normal;color:var(--print)}
@@ -4642,7 +4644,16 @@ const GRAMMAR_SRC = `
 `;
 
 /* ================= Setup ================= */
-const EXAM = { start: new Date("2026-12-06T00:00:00+08:00"), checked:"2026/11/22" };
+/* Test sessions the site counts down to (Taiwan time); start null = date not announced yet.
+   The day after a test the home page moves on to the next session. Add its date (and its ticket note) once LTTC or jlpt.jp publishes it.
+   label: info page, band: masthead, short: small tags, ticket: the 准考證 line of the checklist. */
+const EXAMS = [
+  {key:"2026-12", start:new Date("2026-12-06T00:00:00+08:00"), label:["2026/12/6（日）","2026年12月6日（日）"], band:["2026/12/6（日）","2026年12月6日（日）"], short:["12/6","12/6"], round:["第 2 回","第2回"],
+   ticket:["台灣考區 11/16 已用平信郵簡寄出；還沒收到就打 LTTC (02) 2365-5050 問","台湾会場は 11/16 に普通郵便で発送済み。届いていなければ LTTC (02) 2365-5050 へ"]},
+  {key:"2027-1", start:null, label:["2027 年第 1 回（往年在 7 月，日期待公布）","2027年第1回（例年7月、日程未発表）"], band:["2027 年第 1 回","2027年第1回"], short:["2027","2027"], round:["",""]}
+];
+const EXAM_CHECKED = "2026/11/22";
+const TICKET_DEFAULT = ["寄送日期以 LTTC 公告為準；考前一週還沒收到就打 LTTC (02) 2365-5050 問","発送日は LTTC の発表のとおり。試験一週間前までに届かなければ LTTC (02) 2365-5050 へ"];
 /* inst/desc are [中文, 日本語]; name is the official Japanese name of the item type. Each level has its own list (問題 numbers differ). */
 const TYPES_N4 = {
   kanji:   {sec:"goi",    no:"問題1", name:"漢字読み",       d:["漢字讀音","漢字の読み方"],           inst:["畫線的詞怎麼讀？","＿＿のことばの読み方は？"]},
@@ -5182,6 +5193,15 @@ function lookBlock(w){
   return "";
 }
 
+/* Fill-in questions: the sentence with the answer in place, as plain text */
+const FILL_TYPES = new Set(["bunpo", "bunmyaku", "gokei", "narabe"]);
+function filledText(it){
+  if (it.type === "narabe"){ let k = 0; return plain(it.p.replace(/[\s　]*(＿★＿|＿＿＿)[\s　]*/g, () => it.o[k++] || "")).replace(/\s+/g, " ").trim(); }
+  const d = document.createElement("div");
+  d.innerHTML = fullHTML(it);
+  d.querySelectorAll("rt").forEach(r => r.remove());
+  return d.textContent.replace(/\s+/g, " ").trim();
+}
 /* The sentence a word was found in, kept with the word in the 生字本 */
 function contextOf(el, W){
   const block = el.closest(".prompt, .word, .otext, .opt, .full, .transcript p, .ptext p, td, th, h4, .fex, .ex, .situ");
@@ -5189,6 +5209,7 @@ function contextOf(el, W){
   let txt = "";
   (function walk(n){ for (const c of n.childNodes){ if (c.nodeType === 3) txt += c.nodeValue; else if (c.nodeType === 1 && c.tagName !== "RT" && !c.classList.contains("bub") && !c.classList.contains("mk") && !c.classList.contains("sp")) walk(c); } })(block);
   txt = txt.replace(/\s+/g, " ").trim();
+  if (block.classList.contains("prompt") && quiz && FILL_TYPES.has(cur().it.type)){ const f = filledText(cur().it); if (f) txt = f; }
   const at = Math.max(0, txt.indexOf(W.s));
   let a = 0, b = txt.length;
   for (let k = at - 1; k >= 0; k--) if (/[。！？]/.test(txt[k])){ a = k + 1; break; }
@@ -5790,7 +5811,7 @@ function snippet(it){
 function renderResult(first){
   view = "result"; $app.dataset.view = view; resetLook();
   const list = quiz.items, n = list.length, mockish = quiz.mode === "mock" || !!quiz.full;
-  if (first && quiz.exam && !quiz.committed){ list.forEach(x => { const a = quiz.answers[x.it.id]; if (a) commitAnswer(x.it, a.ok); }); quiz.committed = true; }
+  if (first && quiz.exam && !quiz.committed){ list.forEach(x => { const a = quiz.answers[x.it.id]; if (a) commitAnswer(x.it, a.ok); else if (!store.wrong.includes(x.it.id)) store.wrong.push(x.it.id); }); quiz.committed = true; }
   const isOk = x => !!(quiz.answers[x.it.id] && quiz.answers[x.it.id].ok);
   const ok = list.filter(isOk).length;
   const pct = Math.round(ok / n * 100);
@@ -5879,13 +5900,25 @@ function passNote(){
             `本番の合格には総合得点 ${P.total}/180 以上、かつ${ja}必要です。ここの問題はオリジナルなので、点数は目安です。`);
 }
 /* ---------------- Render: home ---------------- */
-function daysLeft(){ const ms = EXAM.start - Date.now(); return Math.ceil(ms / 86400000); }
-function examLabel(){ return tx("2026/12/6（日）", "2026年12月6日（日）"); }
+/* The session being prepared for: the first whose day has not ended. pastExam: the latest one already over. */
+function curExam(){ const now = Date.now(); return EXAMS.find(e => !e.start || now < e.start.getTime() + 86400000) || EXAMS[EXAMS.length - 1]; }
+function pastExam(){ const now = Date.now(); return EXAMS.filter(e => e.start && now >= e.start.getTime() + 86400000).pop() || null; }
+/* Days to the test (0 on the day), or null while its date is not out */
+function daysLeft(){ const e = curExam(); return e.start ? Math.ceil((e.start - Date.now()) / 86400000) : null; }
+function examLabel(){ return L2(curExam().label); }
 function countHTML(){
-  const d = daysLeft();
+  const d = daysLeft(), prev = pastExam();
+  if (d === null) return `<div class="count today"><small>${prev ? tx(`${prev.short[0]} 已考完・下一次考試`, `${prev.short[1]} 終了・次の試験`) : tx("下一次考試", "次の試験")}</small><b>${tx("日期待公布", "日程未発表")}</b></div>`;
   if (d > 0) return `<div class="count"><small>${tx("距離考試", "試験まで")}</small><b>${d}</b><span>${tx("日", "日")}</span></div>`;
-  if (d > -1) return `<div class="count today"><small>${tx("今天考試", "今日は試験日")}</small><b lang="ja">がんばって！</b></div>`;
-  return `<div class="count today"><small>${tx("12/6 考試已結束", "12/6 の試験は終了")}</small><b>${tx("成績公布請看 LTTC", "結果は LTTC で確認")}</b></div>`;
+  if (d === 0) return `<div class="count today"><small>${tx("今天考試", "今日は試験日")}</small><b lang="ja">がんばって！</b></div>`;
+  return `<div class="count today"><small>${tx(`${curExam().short[0]} 考試已結束`, `${curExam().short[1]} の試験は終了`)}</small><b>${tx("成績請看 LTTC 公告", "結果は LTTC で確認")}</b></div>`;
+}
+/* 考前清單: only in the two weeks before a known test date; ticks start over for each session */
+function showChecks(){ const d = daysLeft(); return d !== null && d >= 0 && d <= 14; }
+function syncChecks(){
+  const k = curExam().key;
+  if (store.checksFor === undefined) store.checksFor = EXAMS[0].key;
+  if (store.checksFor !== k){ store.checks = {}; store.checksFor = k; save(); }
 }
 function typeStats(types){
   let seen = 0, total = 0, r = 0, all = 0;
@@ -5903,13 +5936,17 @@ const CHECKS = [
 ];
 /* What to focus on, by days left before the exam */
 function phaseText(){
-  const d = daysLeft();
-  if (d > 30) return tx(`離考試 ${d} 天，打基礎：每天背單字和文法，各題型輪流練。`, `試験まで ${d} 日。基礎固め：毎日単語と文法を覚え、各形式をまんべんなく練習。`);
+  const d = daysLeft(), prev = pastExam();
+  if (d === null){
+    const done = prev && Date.now() - prev.start.getTime() < 45 * 86400000 ? tx(`${prev.short[0]} 考完了，辛苦了！`, `${prev.short[1]} の試験、お疲れさまでした！`) : "";
+    return done + tx("下一次考試的日期還沒公布（往年在 7 月和 12 月）。這段時間打基礎：每天複習卡片、補弱點，每兩週做一次完整模考看進度。", "次の試験の日程はまだ発表されていません（例年7月と12月）。今は基礎固め：毎日カードを復習して弱点を補い、2週間に一回は本番形式の模試で進み具合を確認。");
+  }
+  if (d > 30) return tx(`離考試 ${d} 天，打基礎：每天背單字和文法，各題型輪流練，每兩週做一次完整模考看進度。`, `試験まで ${d} 日。基礎固め：毎日単語と文法を覚え、各形式をまんべんなく練習。2週間に一回は本番形式の模試を。`);
   if (d > 14) return tx(`離考試 ${d} 天，練熟題型：弱的題型多練，每週做一次完整模考。`, `試験まで ${d} 日。形式に慣れる時期：弱い形式を重点的に、週に一回は本番形式の模試を。`);
   if (d > 3) return tx(`離考試 ${d} 天，衝刺期：大約每 3 天做一次完整模考，其他時間練錯題和弱點。`, `試験まで ${d} 日。追い込み期：3日に一回は本番形式の模試、ほかは間違えた問題と弱点を。`);
   if (d > 0) return tx(`離考試 ${d} 天，最後調整：不再背新東西，只看錯題本、生字本和文法速查，早點睡。`, `試験まで ${d} 日。最終調整：新しいことは覚えず、間違えた問題・単語帳・文法一覧を見直して早めに寝る。`);
   if (d > -1) return tx("今天考試，加油！出門前只看錯題本和文法速查。", "今日は試験日。がんばって！出かける前は間違えた問題と文法一覧だけ。");
-  return tx("12/6 的考試已經結束。要準備下一次考試，就照今日任務的步調繼續練。", "12/6 の試験は終わりました。次の試験に向けて、今日のメニューのペースで続けましょう。");
+  return tx(`${curExam().short[0]} 的考試已經結束。要準備下一次考試，就照今日任務的步調繼續練。`, `${curExam().short[1]} の試験は終わりました。次の試験に向けて、今日のメニューのペースで続けましょう。`);
 }
 /* Today's tasks: due cards, the weakest item type (or one not tried yet), listening, and a full mock near the exam */
 function todayTasks(){
@@ -5921,9 +5958,10 @@ function todayTasks(){
   if (w) out.push({key: "weak", act: "type", t: w.t, done: isDone("weak"), title: tx("補弱點：", "弱点：") + jn(w.t), desc: tx(`答對率 ${Math.round(w.acc * 100)}%，再練一組`, `正答率 ${Math.round(w.acc * 100)}%。もう一度練習`)});
   else { const f = freshType(); if (f && f.seen < f.total) out.push({key: "weak", act: "type", t: f.t, done: isDone("weak"), title: tx("練新題型：", "新しい形式：") + jn(f.t), desc: tx(`做過 ${f.seen}/${f.total} 題`, `解答済み ${f.seen}/${f.total} 問`)}); }
   if (tts.ok) out.push({key: "listen", act: "secmix", s: "chokai", done: isDone("listen"), title: tx("聽解 10 題", "聴解 10 問"), desc: tx("每天聽一點，耳朵才會習慣速度", "毎日少しずつ聞いて、耳を慣らす")});
-  const recent = (store.mocks[LV.key] || []).some(m => m.kind === "full" && Date.now() - m.at < 3 * 86400000);
+  const gap = d !== null && d <= 30 ? 3 : 14;
+  const recent = (store.mocks[LV.key] || []).some(m => m.kind === "full" && Date.now() - m.at < gap * 86400000);
   const mins = LV.exam.reduce((s, e) => s + e[1], 0);
-  if (d > 0 && d <= 30 && (!recent || isDone("full"))) out.push({key: "full", act: "fullmock", done: isDone("full"), title: tx("完整模考", "本番形式の模試"), desc: tx(`照正式時間共 ${mins} 分鐘，交卷後估分數`, `本番と同じ計 ${mins} 分。提出後に得点を推定`)});
+  if ((d === null || d > 0) && (!recent || isDone("full"))) out.push({key: "full", act: "fullmock", done: isDone("full"), title: tx("完整模考", "本番形式の模試"), desc: tx(`照正式時間共 ${mins} 分鐘，交卷後估分數`, `本番と同じ計 ${mins} 分。提出後に得点を推定`)});
   return out;
 }
 function todayHTML(){
@@ -5961,6 +5999,7 @@ function installHTML(){
 }
 function renderHome(){
   view = "home"; $app.dataset.view = view; resetLook(); quiz = null;
+  syncChecks();
   let nAns = 0, nOk = 0;
   ALL_IDS.forEach(id => { const st = store.stats[id]; if (st){ nAns += st.r + st.w; nOk += st.r; } });
   const acc = nAns ? Math.round(nOk / nAns * 100) + "%" : "—", best = store[bestKey()];
@@ -5971,7 +6010,7 @@ function renderHome(){
   $app.innerHTML = `${prefsHTML()}
   <div class="home-main">
     <header class="sheet mast">
-      <div class="mast-band"><span lang="ja">日本語能力試験 ${LV.full}</span><span>${examLabel()}</span></div>
+      <div class="mast-band"><span lang="ja">日本語能力試験 ${LV.full}</span><span>${esc(L2(curExam().band))}</span></div>
       <div class="mast-body"><div><div class="deco" aria-hidden="true">${deco}</div><h1>${tx(`日檢 ${LV.label} 考前衝刺`, `JLPT ${LV.label} 直前対策`)}</h1><p>${tx("自編練習題，每題附中文翻譯和解析。", "オリジナル練習問題。全問に中国語訳と解説つき。")}</p></div>${countHTML()}</div>
       <div class="stats"><div class="stat"><span>${tx("已作答", "解答数")}</span><b>${nAns}</b></div><div class="stat"><span>${tx("正確率", "正答率")}</span><b>${acc}</b></div><div class="stat"><span>${tx("錯題本", "間違い")}</span><b>${nWrong}</b></div></div>
     </header>
@@ -5984,7 +6023,7 @@ function renderHome(){
       <button class="mode" data-act="mywords" ${nMy ? "" : "disabled"}><span class="tag" lang="ja">${tx("生字", "単語帳")}<small>${tx(`${nMy} 個`, `${nMy} 語`)}</small></span><span><b>${tx("生字本", "単語帳")}</b><span class="desc">${nMy ? tx("點字時收進來的單字，用卡片複習，記住了就移出", "保存した単語をカードで復習。覚えたら外れます") : tx("練習時點不會的日文單字，按「加入生字本」收進來", "練習中に単語をタップして「単語帳に追加」で保存")}</span></span><span class="go">${tx("複習 ›", "復習 ›")}</span></button>
       <button class="mode" data-act="grammar"><span class="tag" lang="ja">${tx("速査", "一覧")}<small>${tx(`${GRAMMAR.length} 條`, `${GRAMMAR.length} 項目`)}</small></span><span><b>${tx("文法速查", "文法一覧")}</b><span class="desc">${tx("意思、接續、例句和易錯提醒，可搜尋", "意味・接続・例文・注意点。検索できます")}</span></span><span class="go">${tx("查看 ›", "見る ›")}</span></button>
       <button class="mode" data-act="wrong" ${nWrong ? "" : "disabled"}><span class="tag" lang="ja">${tx("錯題", "復習")}<small>${tx(`${nWrong} 題`, `${nWrong} 問`)}</small></span><span><b>${tx("錯題本", "間違えた問題")}</b><span class="desc">${nWrong ? tx("答對一次就會從錯題本拿掉", "一度正解するとリストから消えます") : tx("目前沒有錯題", "今は間違えた問題はありません")}</span></span><span class="go">${tx("重練 ›", "復習 ›")}</span></button>
-      <button class="mode" data-act="info"><span class="tag" lang="ja">試験<small>12/6</small></span><span><b>${tx("考試資訊", "試験情報")}</b><span class="desc">${tx("科目時間、題型、合格標準、台灣考區公告", "試験時間・問題形式・合格基準・台湾会場のお知らせ")}</span></span><span class="go">${tx("查看 ›", "見る ›")}</span></button>
+      <button class="mode" data-act="info"><span class="tag" lang="ja">試験<small>${esc(L2(curExam().short))}</small></span><span><b>${tx("考試資訊", "試験情報")}</b><span class="desc">${tx("科目時間、題型、合格標準、台灣考區公告", "試験時間・問題形式・合格基準・台湾会場のお知らせ")}</span></span><span class="go">${tx("查看 ›", "見る ›")}</span></button>
     </div></section>
     <section class="sheet">
       <div class="opt-row"><div><strong>${tx("題目顯示假名", "問題にふりがなを表示")}</strong><p>${tx("在漢字上面標讀音。正式考試不會標，熟了就關掉。", "漢字の上に読みを表示します。本番の試験にはないので、慣れたらオフに。")}</p></div><label class="switch"><input type="checkbox" data-act="furi-sw" ${store.furi ? "checked" : ""}><span class="track"></span></label></div>
@@ -5992,9 +6031,9 @@ function renderHome(){
   </div>
   <div class="home-side">
     ${historyHTML()}
-    <section class="sheet"><div class="sec-head">${tx("考前清單", "持ち物・準備チェック")}<small>${tx("點一下打勾", "タップでチェック")}</small></div><ul class="check">
-      ${CHECKS.map(([k,z,j]) => { const [t,s] = lang === "ja" ? j : z; return `<li><label><input type="checkbox" data-act="check" data-k="${k}" ${store.checks[k] ? "checked" : ""}><span>${esc(t)}<small>${esc(s)}</small></span></label></li>`; }).join("")}
-    </ul></section>
+    ${showChecks() ? `<section class="sheet"><div class="sec-head">${tx("考前清單", "持ち物・準備チェック")}<small>${tx("點一下打勾", "タップでチェック")}</small></div><ul class="check">
+      ${CHECKS.map(([k,z,j]) => { let [t,s] = lang === "ja" ? j : z; if (k === "ticket") s = L2(curExam().ticket || TICKET_DEFAULT); return `<li><label><input type="checkbox" data-act="check" data-k="${k}" ${store.checks[k] ? "checked" : ""}><span>${esc(t)}<small>${esc(s)}</small></span></label></li>`; }).join("")}
+    </ul></section>` : ""}
     <section class="sheet"><div class="sec-head">${tx("考場策略", "試験のコツ")}</div><ol class="tips">${tipsOf().map(t => `<li>${lang === "ja" ? L2(t) : L2(t).replace(/「([^」]+)」/g, '<span lang="ja">「$1」</span>')}</li>`).join("")}</ol></section>
     ${installHTML()}
     <section class="sheet"><div class="pad" style="font-size:14px;color:var(--muted)"><p>${tx("練習紀錄只存在這個瀏覽器，不會上傳。", "記録はこのブラウザだけに保存され、送信されません。")}</p><p><button class="btn-ghost" data-act="reset">${tx("清除練習紀錄", "記録をリセット")}</button></p></div></section>
@@ -6114,7 +6153,7 @@ function renderInfo(){
     <div class="info-col">
       <section class="sheet"><div class="sec-head">${tx(`${LV.label} 考試科目與時間`, `${LV.label} の試験科目と時間`)}</div>
         <table class="itable">
-          <tr><th>${tx("考試日", "試験日")}</th><td>${examLabel()} ${tx("第 2 回", "第2回")}<small>${tx("入場時間、考場和教室以准考證為準", "集合時間・会場・教室は受験票で確認")}</small></td></tr>
+          <tr><th>${tx("考試日", "試験日")}</th><td>${examLabel()}${curExam().start ? " " + L2(curExam().round) : ""}<small>${curExam().start ? tx("入場時間、考場和教室以准考證為準", "集合時間・会場・教室は受験票で確認") : tx("日期公布後這裡會更新；台灣考區的報名期間和考試日期以 LTTC 公告為準", "発表後にここを更新します。台湾会場の申込期間と試験日は LTTC の発表を確認")}</small></td></tr>
           ${LV.exam.map(([name, min]) => `<tr><th lang="ja">${name}</th><td>${min} ${tx("分鐘", "分")}</td></tr>`).join("")}
         </table>
         <p class="src">${tx("官方說明各科時間可能變動。來源：", "時間は変更される場合があります。出典：")}<a href="https://www.jlpt.jp/e/guideline/testsections.html" target="_blank" rel="noopener">jlpt.jp 試験科目と試験時間</a></p>
@@ -6133,13 +6172,19 @@ function renderInfo(){
         ${LV.exam.map(([name, , secs], i) => `<div class="pad" style="${i ? "padding:0 16px" : "padding-bottom:0"}"><b lang="ja">${name}</b></div><ol class="types">${secs.flatMap(x => SEC_TYPES[x]).map(T).join("")}</ol>`).join("")}
         <p class="src">${tx("每種題型的題數每次可能略有不同，以當天試題為準。", "各問題の数は回によって多少変わることがあります。")}</p>
       </section>
-      <section class="sheet"><div class="sec-head">${tx("台灣考區公告", "台湾会場のお知らせ")}<small>${tx("查核", "確認日")} ${EXAM.checked}</small></div>
-        <div class="pad">
+      <section class="sheet"><div class="sec-head">${tx("台灣考區公告", "台湾会場のお知らせ")}<small>${tx("查核", "確認日")} ${EXAM_CHECKED}</small></div>
+        ${curExam() === EXAMS[0] ? `<div class="pad">
           <p class="warnbox">${tx("<b>小心詐騙：</b>LTTC 管理的日檢網站 11/11 確認遭第三方未經授權存取，目前網站維修、暫停對外服務。官方說 12/6 考試、准考證寄發和成績都不受影響；接到要你提供帳號密碼、操作 ATM 或點不明連結的電話、簡訊、Email，都不要理。",
             "<b>詐欺に注意：</b>LTTC が運営する JLPT サイトで 11/11 に第三者による不正アクセスが確認され、現在はメンテナンスのため公開を停止しています。公式によると 12/6 の試験、受験票の発送、成績には影響ありません。アカウントやパスワードを聞いたり、ATM の操作や不明なリンクのクリックを求めたりする電話・SMS・メールには応じないでください。")}</p>
           <p>${tx("准考證：2026 年第 2 回已於 11/16（一）用平信郵簡寄出。", "受験票：2026年第2回分は 11/16（月）に普通郵便で発送済みです。")}</p>
           <p>${tx("聯絡 LTTC：(02) 2365-5050（週一至週五上班時間）、jlpt@lttc.ntu.edu.tw。", "問い合わせ：LTTC (02) 2365-5050（平日の業務時間）、jlpt@lttc.ntu.edu.tw")}</p>
-        </div>
+        </div>` : `<div class="pad">
+          <p class="warnbox">${tx("<b>小心詐騙：</b>LTTC 管理的日檢網站 2026/11/11 確認遭第三方未經授權存取（國際交流基金會 11/19 公告）。接到要你提供帳號密碼、操作 ATM 或點不明連結的電話、簡訊、Email，都不要理。",
+            "<b>詐欺に注意：</b>LTTC が運営する JLPT サイトで 2026/11/11 に第三者による不正アクセスが確認されました（国際交流基金 11/19 発表）。アカウントやパスワードを聞いたり、ATM の操作や不明なリンクのクリックを求めたりする電話・SMS・メールには応じないでください。")}</p>
+          <p>${tx("12/6 考試的成績：查詢方式和日期以 LTTC 公告為準。", "12/6 の試験結果：確認方法と日程は LTTC の発表のとおり。")}</p>
+          <p>${tx("下一次報名：報名期間和考試日期公布後，以 LTTC 公告為準。", "次回の申込：申込期間と試験日は LTTC の発表を確認。")}</p>
+          <p>${tx("聯絡 LTTC：(02) 2365-5050（週一至週五上班時間）、jlpt@lttc.ntu.edu.tw。", "問い合わせ：LTTC (02) 2365-5050（平日の業務時間）、jlpt@lttc.ntu.edu.tw")}</p>
+        </div>`}
         <p class="src">${tx("來源：", "出典：")}<a href="https://www.jlpt.tw/" target="_blank" rel="noopener">jlpt.tw</a>、<a href="https://www.jpf.go.jp/j/information/2026/notice_20261119.html" target="_blank" rel="noopener">${tx("國際交流基金會公告（2026/11/19）", "国際交流基金のお知らせ（2026/11/19）")}</a></p>
       </section>
     </div>`;
@@ -6253,7 +6298,7 @@ $app.addEventListener("click", e => {
     case "info": return renderInfo();
     case "reset":
       if (confirm(tx("確定清除所有練習紀錄、錯題本、單字卡和複習進度、模考紀錄？（生字本會留著）", "すべての記録、間違えた問題、単語カードと復習の進み具合、模試の記録を消しますか？（単語帳は残ります）"))){
-        const keep = {furi: store.furi, checks: store.checks, lang: store.lang, theme: store.theme, mywords: store.mywords, slow: store.slow, level: store.level, goal: store.goal};
+        const keep = {furi: store.furi, checks: store.checks, checksFor: store.checksFor, lang: store.lang, theme: store.theme, mywords: store.mywords, slow: store.slow, level: store.level, goal: store.goal};
         Object.keys(store).forEach(k => delete store[k]);
         Object.assign(store, {stats:{}, wrong:[], answered:0, correct:0, known:{}, best:null, days:{}, srs:{}, mocks:{}}, keep); save(); renderHome();
       }
