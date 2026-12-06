@@ -202,6 +202,9 @@ html:not(.furi) .fz rt{display:none}
 .qcard{padding:16px}
 .passage{border:1px solid var(--line);border-radius:4px;margin-bottom:18px;background:var(--paper)}
 .passage summary{font-family:var(--f-form);font-weight:600;letter-spacing:.05em;color:var(--print);padding:8px 12px;cursor:pointer;font-size:15px}
+.passage .ptrans{margin:0 14px 12px;border-top:1px dashed var(--line)}
+.passage .ptrans summary{padding:8px 0 4px;font:600 14px/1.4 var(--f-ui);letter-spacing:0}
+.passage .ptrans p{margin:2px 0 0;font-size:14px;line-height:1.7;color:var(--muted)}
 .ptext{padding:2px 14px 14px;font-size:17px;line-height:2}
 .ptext p{margin:0 0 8px;text-indent:1em}
 .ptext p.ni{text-indent:0}
@@ -5684,7 +5687,13 @@ function passageHTML(it){
   };
   const body = p.body.map(para).join("");
   const label = it.type === "bunsho" ? tx(`文章（空格 ${it.qi}）`, `文章（空欄 ${it.qi}）`) : (p.title_zh ? tx(p.title_zh, PLABEL[p.title_zh] || p.title_zh) : tx("文章", "文章"));
-  return `<details class="passage" open><summary>${esc(label)}</summary><div class="ptext fz" lang="ja">${p.title ? `<h4>${jpHTML(p.title)}</h4>` : ""}${body}</div>${p.zh && quiz.answers[it.id] ? `<p class="note"${ZH} style="padding:0 14px">${esc(p.zh)}</p>` : ""}</details>`;
+  const trans = p.zh && passageDone(p) ? `<details class="ptrans"><summary>${tx("全文翻譯", "全文の中国語訳")}</summary><p${ZH}>${esc(p.zh)}</p></details>` : "";
+  return `<details class="passage" open><summary>${esc(label)}</summary><div class="ptext fz" lang="ja">${p.title ? `<h4>${jpHTML(p.title)}</h4>` : ""}${body}</div>${trans}</details>`;
+}
+/* The whole-text translation answers the passage's other questions: it waits until every question on that passage
+   in this quiz is answered, then shows folded. Never in a mock exam (answers there are not final until handed in). */
+function passageDone(p){
+  return !quiz.exam && quiz.items.every(x => x.it.passage !== p || !!quiz.answers[x.it.id]);
 }
 function audioHTML(q, a){
   const it = q.it;
