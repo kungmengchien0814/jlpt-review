@@ -6,10 +6,10 @@
 <script>/* Apply the saved theme and language before the first paint */try{var s=JSON.parse(localStorage.getItem("jlpt-n4-review-v1"))||{};if(s.theme==="light"||s.theme==="dark")document.documentElement.setAttribute("data-theme",s.theme);if(s.lang==="ja"){document.documentElement.lang="ja";}}catch(e){}</script>
 <title>日檢 JLPT 考前衝刺</title>
 <meta name="description" content="JLPT 日本語能力試驗考前練習（五個級數都能切換）：照正式時間的完整模考和粗估分數、每天的間隔複習，加上文字語彙、文法、讀解、聽解（瀏覽器語音）、單字卡、文法速查和錯題本，每題附中文翻譯與解析。自編練習題，非官方試題。">
-<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="favicon.svg?v=20261206a" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261206a">
+<meta name="theme-color" content="#eaeef4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10131a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg?v=20261224a" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224a">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="日檢衝刺">
 <link rel="canonical" href="https://kungmengchien.uk/jlpt-review/">
@@ -18,50 +18,54 @@
 <meta property="og:title" content="日檢 JLPT 考前衝刺">
 <meta property="og:description" content="五個級數都能切換。完整模考照正式時間倒數、交卷估分數，每天有複習卡片和弱點練習；每題附中文解析，手機就能練，沒網路也能用。自編練習題，非官方試題。">
 <meta property="og:url" content="https://kungmengchien.uk/jlpt-review/">
-<meta property="og:image" content="https://kungmengchien.uk/jlpt-review/og.png?v=20261206a">
+<meta property="og:image" content="https://kungmengchien.uk/jlpt-review/og.png?v=20261224a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Klee+One:wght@600&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Klee+One:wght@600&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Direction: a JLPT mark sheet. Indigo drop-out print on warm paper, graphite pencil fills, numbered bubbles 1–4. */
-  --paper:#f3f2ee;
+  /* Direction: a Japanese test book. Paper and controls are square; only what you fill in is round (bubbles, ticks, switches).
+     Section names run vertically with furigana, like the index tabs of a Japanese reference book. */
+  --paper:#eaeef4;
   --sheet:#ffffff;
-  --ink:#1e2126;
-  --muted:#5d636b;
-  --print:#3b55a0;
-  --print-soft:#e5e9f5;
-  --line:#cdd5e8;
-  --lead:#26282c;
+  --ink:#1b1f27;
+  --muted:#566072;
+  --deep:#263f8c;
+  --deep-ink:#ffffff;
+  --deep-line:rgba(255,255,255,.24);
+  --print:#2c4799;
+  --print-soft:#eaeffa;
+  --fill:#c6d5f5;
+  --line:#d3dae6;
+  --lead:#22262e;
   --lead-ink:#ffffff;
-  --good:#1d6e44;
-  --good-soft:#e1f1e7;
-  --bad:#b02a20;
-  --bad-soft:#fbe6e3;
+  --good:#1a6b41;
+  --good-soft:#e0f1e7;
+  --bad:#b32d1c;
+  --bad-soft:#fbe7e2;
   --f-form:"Barlow Condensed","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
   --f-jp:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN","MS PMincho",serif;
   --f-kyo:"Klee One","Noto Serif JP","Yu Mincho",serif;
   --f-ui:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",sans-serif;
-  --f-num:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#121418;--sheet:#1a1d22;--ink:#e9e8e3;--muted:#a2a8b0;
-    --print:#93aef0;--print-soft:#1f2740;--line:#323c55;
-    --lead:#e9e8e3;--lead-ink:#121418;
-    --good:#72d09b;--good-soft:#17342a;--bad:#ff9086;--bad-soft:#3d1d1a;
+    --paper:#10131a;--sheet:#191d26;--ink:#e8eaf0;--muted:#a3abba;
+    --deep:#2a4190;--print:#9db6f7;--print-soft:#212a42;--fill:#2f4279;--line:#303949;
+    --lead:#e8eaf0;--lead-ink:#10131a;
+    --good:#74d29d;--good-soft:#16332a;--bad:#ff9585;--bad-soft:#3e1f1a;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#121418;--sheet:#1a1d22;--ink:#e9e8e3;--muted:#a2a8b0;
-  --print:#93aef0;--print-soft:#1f2740;--line:#323c55;
-  --lead:#e9e8e3;--lead-ink:#121418;
-  --good:#72d09b;--good-soft:#17342a;--bad:#ff9086;--bad-soft:#3d1d1a;
+  --paper:#10131a;--sheet:#191d26;--ink:#e8eaf0;--muted:#a3abba;
+  --deep:#2a4190;--print:#9db6f7;--print-soft:#212a42;--fill:#2f4279;--line:#303949;
+  --lead:#e8eaf0;--lead-ink:#10131a;
+  --good:#74d29d;--good-soft:#16332a;--bad:#ff9585;--bad-soft:#3e1f1a;
   color-scheme:dark;
 }
 
@@ -74,42 +78,213 @@ button,input{font:inherit;color:inherit}
 html[lang="ja"] body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP",sans-serif}
 html[lang="ja"] [lang="zh-Hant"]{font-family:var(--f-ui)}
 body [lang="ja"]{font-family:var(--f-jp)}
-.prefs{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
-.seg{display:inline-flex;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--sheet)}
-.seg button{border:0;background:none;border-radius:999px;min-height:30px;padding:4px 12px;font:600 13px/1.2 var(--f-ui);color:var(--muted);cursor:pointer}
-.seg button[lang="ja"]{font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",var(--f-ui)}
-.seg button[aria-pressed="true"]{background:var(--lead);color:var(--lead-ink)}
-.seg button[aria-pressed="false"]:hover{color:var(--ink)}
-.lvl{position:relative}
-.lvl-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px 4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);font:700 14px/1.2 var(--f-ui);color:var(--ink);cursor:pointer}
-.lvl-btn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.lvl-btn[aria-expanded="true"]{border-color:var(--print)}
-.lvl-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
-.lvl-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:170px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);box-shadow:0 12px 32px rgba(0,0,0,.16)}
-.lvl-menu[hidden]{display:none}
-.lvl-menu button{display:flex;width:100%;align-items:baseline;gap:12px;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:none;color:var(--ink);text-align:left;cursor:pointer;font:500 14px/1.3 var(--f-ui)}
-.lvl-menu button b{font-weight:700;min-width:24px}
-.lvl-menu button span{color:var(--muted);font-size:13px}
-.lvl-menu button:hover{background:var(--print-soft)}
-.lvl-menu button[aria-checked="true"]{background:var(--lead);color:var(--lead-ink)}
-.lvl-menu button[aria-checked="true"] span{color:inherit;opacity:.78}
-.ptext .plabel{display:inline-block;margin:16px 0 4px;padding:0 10px;border:1.5px solid var(--print);border-radius:6px;color:var(--print);font:700 14px/1.6 var(--f-num);text-indent:0}
-.ptext .plabel:first-child{margin-top:0}
-.qsub{margin-left:8px;color:var(--muted);font-size:13px;font-family:var(--f-ui)}
-.wrap{max-width:680px;margin:0 auto;padding:20px 16px 24px;display:flex;flex-direction:column;gap:16px}
+a{color:var(--print)}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{--gut:16px;max-width:680px;margin:0 auto;padding:12px var(--gut) 24px;display:flex;flex-direction:column;gap:16px}
 .foot{max-width:680px;margin:0 auto;padding:8px 16px 48px;color:var(--muted);font-size:13px;line-height:1.6;text-align:center}
-.foot p{margin:0}
-.home-main,.home-side{display:flex;flex-direction:column;gap:16px;min-width:0}
-.kbd{display:none;margin:0;font-size:13px;color:var(--muted)}
-.kbd kbd{font:600 12px/1 var(--f-num);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:2px 6px;margin:0 2px;background:var(--sheet);color:var(--ink)}
-.qnav + .kbd{text-align:right;margin-top:-6px}
-.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.sec-head{font-family:var(--f-form);font-weight:600;letter-spacing:.08em;font-size:15px;color:var(--print);padding:10px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.sec-head small{font-family:var(--f-ui);font-weight:400;letter-spacing:0;color:var(--muted);font-size:13px}
+.foot p{margin:0;text-wrap:pretty}
+body:has(.wrap[data-view^="quiz"],.wrap[data-view="cards"]) .foot{display:none}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.sec-head{margin:0;font-weight:700;font-size:16px;line-height:1.4;padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sec-head small{font-weight:400;color:var(--muted);font-size:13px}
 .pad{padding:14px 16px}
 .pad p{margin:0 0 10px}
 .pad p:last-child{margin-bottom:0}
-a{color:var(--print)}
+.kbd{display:none;margin:0;font-size:13px;color:var(--muted)}
+.kbd kbd{font:600 12px/1 var(--f-ui);border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:2px 6px;margin:0 2px;background:var(--sheet);color:var(--ink)}
+
+/* Top row, the same in every view: title or way back, level, language, theme */
+.top{display:flex;align-items:center;gap:8px;min-height:40px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;line-height:1.2;white-space:nowrap}
+.prefs{margin-left:auto;display:flex;gap:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;background:var(--sheet);overflow:hidden}
+.seg button{border:0;background:none;min-height:36px;padding:4px 12px;font:600 13px/1.2 var(--f-ui);color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button[lang="ja"]{font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",var(--f-ui)}
+.seg button[aria-pressed="true"]{background:var(--lead);color:var(--lead-ink)}
+.seg button[aria-pressed="false"]:hover{color:var(--ink)}
+.seg button:focus-visible{outline-offset:-3px}
+.lvl{position:relative}
+.lvl-btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:2px 10px 2px 12px;border:1.5px solid var(--print);border-radius:4px;background:var(--sheet);font:700 22px/1 var(--f-form);color:var(--print);cursor:pointer}
+.lvl-btn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lvl-btn:hover{background:var(--print-soft)}
+.lvl-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.lvl-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:176px;padding:4px;border:1px solid var(--line);border-radius:4px;background:var(--sheet);box-shadow:0 12px 32px rgba(16,24,48,.18)}
+.lvl-menu[hidden]{display:none}
+.lvl-menu button{display:flex;width:100%;align-items:baseline;gap:12px;min-height:44px;padding:9px 12px;border:0;border-radius:2px;background:none;color:var(--ink);text-align:left;cursor:pointer;font:500 14px/1.3 var(--f-ui)}
+.lvl-menu button b{font:700 20px/1 var(--f-form);min-width:26px}
+.lvl-menu button span{color:var(--muted);font-size:14px}
+.lvl-menu button:hover{background:var(--print-soft)}
+.lvl-menu button[aria-checked="true"]{background:var(--lead);color:var(--lead-ink)}
+.lvl-menu button[aria-checked="true"] span{color:inherit;opacity:.8}
+
+/* Buttons */
+.btn{appearance:none;border:1px solid var(--deep);border-radius:4px;padding:11px 22px;font-weight:700;font-size:16px;line-height:1.5;cursor:pointer;background:var(--deep);color:var(--deep-ink)}
+.btn:hover{filter:brightness(1.12)}
+.btn.alt{background:var(--sheet);color:var(--ink);border-color:var(--line);filter:none}
+.btn.alt:hover{border-color:var(--print)}
+.btn.sm{padding:7px 16px;font-size:15px}
+.btn-ghost{display:inline-flex;align-items:center;background:var(--sheet);border:1px solid var(--line);border-radius:4px;min-height:38px;padding:5px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn-ghost:hover{border-color:var(--print)}
+.btn-ghost[aria-pressed="true"],.btn-ghost[aria-expanded="true"]{background:var(--print-soft);border-color:var(--print);color:var(--print)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--sheet);border-radius:4px;min-height:36px;padding:5px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--print)}
+.chip[aria-pressed="true"]{background:var(--lead);border-color:var(--lead);color:var(--lead-ink)}
+.chip small{font:600 15px/1 var(--f-form);margin-left:6px;opacity:.75}
+.bar{height:6px;background:var(--fill);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--print)}
+.meter{display:block;height:4px;background:var(--fill);border-radius:2px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:2px;background:var(--print)}
+
+/* Home: the board, today's first step beside the four sections */
+.h2{margin:0 0 8px;font-size:18px;line-height:1.4;display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.h2 small{font-weight:400;font-size:14px;color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--sheet);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.hero{grid-column:1 / -1;background:var(--deep);color:var(--deep-ink);padding:18px 18px 16px;display:flex;flex-direction:column;align-items:flex-start}
+.hero :focus-visible{outline-color:#fff}
+.hero .when{margin:0;font-size:14px;line-height:1.5;opacity:.9}
+.hero .when b{font:600 26px/1 var(--f-form);margin:0 2px}
+.hero h2{margin:6px 0 0;font-size:28px;line-height:1.3;text-wrap:balance}
+.hero .why{margin:6px 0 0;font-size:15px;line-height:1.6;opacity:.92}
+.hero .btn{margin-top:14px;background:#fff;border-color:#fff;color:#223a86;padding:11px 26px}
+.next{list-style:none;margin:16px 0 0;padding:0;align-self:stretch}
+.next li{border-top:1px solid var(--deep-line)}
+.next button{display:grid;grid-template-columns:18px minmax(0,1fr) auto 10px;gap:10px;align-items:center;width:100%;min-height:44px;padding:8px 0;border:0;background:none;text-align:left;font-size:15px;line-height:1.4;cursor:pointer}
+.next button:hover:not([disabled]) .nm{text-decoration:underline;text-underline-offset:4px}
+.next button[disabled]{cursor:default}
+.next .tk{width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font:700 11px/1 var(--f-ui)}
+.next .done .tk{background:#fff;border-color:#fff;color:#223a86}
+.next .done .nm{opacity:.75}
+.next .tag{font-size:14px;opacity:.86;white-space:nowrap}
+.next .go{font-size:17px;line-height:1;opacity:.8}
+.goal{align-self:stretch;margin-top:auto;padding-top:12px;border-top:1px solid var(--deep-line);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px;line-height:1.4}
+.goal b{font:600 20px/1 var(--f-form)}
+.goal .bar{height:6px;background:rgba(255,255,255,.28)}
+.goal .bar i{background:#fff}
+.spine{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;min-height:206px;padding:16px 2px 12px;border:0;border-left:1px solid var(--line);background:var(--sheet);cursor:pointer;isolation:isolate}
+.spine:nth-child(2){border-left:0}
+.spine::before{content:"";position:absolute;inset:auto 0 0;height:var(--p,0%);background:var(--fill);z-index:-1}
+.board.rise .spine::before{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{height:0}}
+button.spine:hover{background:var(--print-soft)}
+.spine:focus-visible{outline-offset:-4px}
+.sp-name{writing-mode:vertical-rl;font:600 32px/1.5 var(--f-jp);letter-spacing:.12em;color:var(--ink)}
+body .sp-name rt{font-size:.38em;color:var(--print);letter-spacing:.04em}
+.sp-num{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px;line-height:1.35;text-align:center}
+.sp-num b{font:600 20px/1.1 var(--f-form)}
+.sp-num b small{font:600 15px/1 var(--f-form)}
+
+/* Home: mocks and their record */
+.mocks{display:grid;background:var(--sheet);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.mock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;align-content:center;width:100%;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.mocks > :last-child{border-bottom:0}
+.mock b{font-size:17px;line-height:1.4}
+.mock .ds,.tool span,.hero .why,.fex,.explain p,.gx .row > span{text-wrap:pretty}
+.mock .ds{grid-column:1;font-size:14px;line-height:1.5;color:var(--muted)}
+.mock .btn{grid-column:2;grid-row:1 / span 2;pointer-events:none}
+.mock:hover .btn{filter:brightness(1.12)}
+.rec{padding:14px 16px 12px;min-width:0}
+.rec h3{margin:0;font-size:14px;line-height:1.4;display:flex;justify-content:space-between;gap:12px}
+.rec h3 small{font-weight:400;font-size:13px;color:var(--muted)}
+.plot{list-style:none;position:relative;margin:22px 0 0;padding:0;height:88px;display:flex;border-bottom:1px solid var(--muted)}
+.plot li{flex:1;min-width:0;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.plot i{position:relative;width:22px;height:var(--v);background:var(--print);border-radius:4px 4px 0 0}
+.plot i b{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);padding:0 3px;background:var(--sheet);font:600 16px/1 var(--f-form);color:var(--ink)}
+.plot .dt{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);font:500 14px/1 var(--f-form);color:var(--muted);white-space:nowrap}
+.plot.pass{padding-right:62px}
+.plot .ln{position:absolute;left:0;right:0;bottom:var(--at);flex:none;display:block;border-top:1.5px dashed var(--muted);pointer-events:none}
+.plot .ln span{position:absolute;right:0;bottom:3px;font-size:13px;line-height:1.2;color:var(--ink)}
+.rec .axis{height:22px}
+
+/* Home: review tools */
+.tools{display:grid;grid-template-columns:1fr 1fr;background:var(--line);gap:1px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-content:start;padding:13px 14px 14px;border:0;background:var(--sheet);text-align:left;cursor:pointer}
+.tool:hover:not([disabled]){background:var(--print-soft)}
+.tool:focus-visible{outline-offset:-3px}
+.tool b{font-size:16px;line-height:1.4}
+.tool em{font:600 24px/1 var(--f-form);color:var(--print);align-self:center}
+.tool span{grid-column:1 / -1;font-size:14px;line-height:1.5;color:var(--muted)}
+.tool[disabled]{cursor:default}
+.tool[disabled] b,.tool[disabled] em{color:var(--muted)}
+
+/* Home: exam, advice, settings */
+.more{display:grid;gap:16px;align-items:start}
+.more > div{display:grid;gap:16px;min-width:0}
+.fold > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:10px 16px;font-weight:700;font-size:16px;line-height:1.4;cursor:pointer;list-style:none}
+.fold > summary::-webkit-details-marker{display:none}
+.fold > summary::after{content:"";width:9px;height:9px;border:solid var(--print);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);flex:none}
+.fold[open] > summary::after{transform:translateY(2px) rotate(225deg)}
+.fold > summary:focus-visible{outline-offset:-3px}
+.fold[open] > summary{border-bottom:1px solid var(--line)}
+.exam-box .pad p{font-size:15px;line-height:1.65}
+.exam-box .day{font-weight:700}
+.opt-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.opt-row:last-child{border-bottom:0}
+.opt-row.col{flex-direction:column;align-items:flex-start;gap:8px}
+.opt-row p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+.opt-row strong{display:block;font-size:15px;line-height:1.5}
+.goal-set{display:flex;gap:8px;flex-wrap:wrap}
+.goal-set .chip{min-width:48px;font:600 17px/1.2 var(--f-form)}
+.switch{position:relative;display:inline-flex;cursor:pointer;flex:none}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{width:46px;height:28px;border-radius:14px;background:var(--muted);position:relative;transition:background .2s}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--sheet);transition:transform .2s}
+.switch input:checked + .track{background:var(--print)}
+.switch input:checked + .track::after{transform:translateX(18px)}
+.switch input:focus-visible + .track{outline:2px solid var(--print);outline-offset:2px}
+.check{list-style:none;margin:0;padding:6px 0}
+.check label{display:flex;align-items:flex-start;gap:12px;padding:8px 16px;cursor:pointer;line-height:1.5}
+.check input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.5px solid var(--print);border-radius:50%;margin:0;flex:none;background:var(--sheet);cursor:pointer;transition:background .15s}
+.check input:checked{background:var(--lead);border-color:var(--lead)}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.check small{display:block;color:var(--muted);font-size:13px}
+.tips{margin:0;padding:14px 16px 16px;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.rec-btns{display:flex;flex-wrap:wrap;gap:8px}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;font-size:0;cursor:pointer}
+.filebtn:focus-within{outline:2px solid var(--print);outline-offset:2px}
+#rec-msg{margin:0;color:var(--good)}
+#rec-msg.ng{color:var(--bad)}
+#rec-msg:empty{display:none}
+
+/* Titles of the other views */
+.qtop{display:flex;align-items:baseline;gap:12px}
+.qtitle{margin:0;flex:1;min-width:0;font-weight:700;font-size:20px;line-height:1.4}
+.qtitle[lang="ja"]{font-weight:600}
+.qcount{font:600 20px/1.2 var(--f-form);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qcount .tl{color:var(--print);margin-right:12px}
+.qcount .tl.warn{color:var(--bad)}
+.lead{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+
+/* Section page: the same tab as on the home board, then its question types */
+.sec-page,.sec-main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sec-page > .spine{display:none}
+.sec-page .qtop{flex-wrap:wrap;gap:0 12px}
+.sec-page .qtitle{font-size:24px}
+.sec-page .off{font-size:14px;color:var(--muted)}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}
+.trow .tt b{display:block;font-weight:600;font-size:18px;line-height:1.45}
+.trow .tt b:not([lang]){font-weight:700;font-size:17px}
+.trow .tt b small{font:600 15px/1 var(--f-form);color:var(--print);margin-right:8px}
+.trow .tt span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.trow .st{width:62px;text-align:right;font-size:13px;line-height:1.35;color:var(--muted)}
+.trow .st b{display:block;font:600 22px/1.1 var(--f-form);color:var(--ink)}
+.trow .st .meter{margin-top:4px}
+.trow .guide{grid-column:1 / -1}
+.trow.mix{background:var(--print-soft)}
+.guide summary{display:inline-flex;align-items:center;min-height:30px;font-size:14px;color:var(--print);cursor:pointer;list-style:none}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::before{content:"＋";margin-right:6px}
+.guide[open] summary::before{content:"－"}
+.gd{margin:6px 0 2px;font-size:15px;line-height:1.65;color:var(--ink)}
+.gd dt{font-weight:700;font-size:14px;margin-top:10px}
+.gd dt:first-child{margin-top:0}
+.gd dd{margin:2px 0 0}
+.gd ul{margin:0;padding-left:1.2em}
+.gd li{margin:2px 0}
+.guide-box{background:var(--print-soft);border-radius:4px;padding:12px 14px;margin:0 0 14px}
 
 /* Ruby: furigana can be switched on and off for questions; explanations always show it */
 ruby{ruby-position:over;ruby-align:center}
@@ -118,234 +293,220 @@ html:not(.furi) .fz rt{display:none}
 .tg{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .blank{display:inline-block;min-width:4.5em;text-align:center;letter-spacing:.1em}
 .fill{color:var(--good);font-weight:600;border-bottom:2px solid var(--good)}
-.slot{display:inline-block;width:3.2em;border-bottom:2px solid var(--muted);margin:0 3px;vertical-align:baseline;text-align:center;line-height:1.2;color:var(--print);font-family:var(--f-num);font-size:.85em}
+.slot{display:inline-block;width:3.2em;border-bottom:2px solid var(--muted);margin:0 3px;vertical-align:baseline;text-align:center;line-height:1.2;color:var(--print);font-family:var(--f-ui);font-size:.85em}
 .slot.star{border-color:var(--print)}
 
-/* Masthead */
-.mast-band{display:flex;justify-content:space-between;gap:12px;background:var(--print);color:var(--sheet);font-family:var(--f-form);font-weight:600;letter-spacing:.1em;font-size:14px;padding:6px 16px}
-.mast-band{flex-wrap:wrap;row-gap:2px}
-.mast-band span{white-space:nowrap}
-.mast-body{padding:18px 16px 16px;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
-.deco{display:flex;gap:6px;margin-bottom:12px}
-.deco i{width:24px;height:24px;border:1.5px solid var(--print);border-radius:50%;display:grid;place-items:center;font:600 11px/1 var(--f-num);font-style:normal;color:var(--print)}
-.deco i.on{animation:pencil .5s .35s cubic-bezier(.2,.8,.2,1) both}
-@keyframes pencil{from{background:transparent;color:var(--print);border-color:var(--print);transform:scale(.8)}60%{transform:scale(1.12)}to{background:var(--lead);color:var(--lead-ink);border-color:var(--lead);transform:scale(1)}}
-.mast h1{margin:0;font-size:clamp(28px,7.5vw,38px);line-height:1.15;letter-spacing:.02em;text-wrap:balance}
-.mast p{margin:6px 0 0;color:var(--muted);font-size:15px}
-.count{text-align:right;line-height:1.1}
-.count small{display:block;font-size:12px;color:var(--print);letter-spacing:.04em}
-.count b{font:600 44px/1 var(--f-num);font-variant-numeric:tabular-nums}
-.count span{font-family:var(--f-jp);font-size:16px;margin-left:4px}
-.count.today b{font-size:26px;font-family:var(--f-ui)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.stat{padding:10px 16px;border-right:1px solid var(--line);min-width:0}
-.stat:last-child{border-right:0}
-.stat span{display:block;font-size:12px;color:var(--print);letter-spacing:.04em}
-.stat b{font-family:var(--f-num);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
-
-/* Mode rows */
-.mode{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 16px;cursor:pointer}
-.mode:last-child{border-bottom:0}
-.mode:hover:not([disabled]){background:var(--print-soft)}
-.mode.primary{background:var(--print-soft)}
-.mode .tag{font-family:var(--f-jp);font-weight:600;font-size:15px;color:var(--print);line-height:1.2}
-.mode .tag small{display:block;font-family:var(--f-ui);font-weight:400;font-size:12px;color:var(--muted);margin-top:3px}
-.mode b{display:block;font-size:17px;line-height:1.35}
-.mode .desc{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:2px}
-.mode .go{font-family:var(--f-form);font-weight:600;color:var(--print);font-size:16px;white-space:nowrap}
-.mode[disabled]{cursor:default}
-.mode[disabled] .tag,.mode[disabled] b,.mode[disabled] .go{opacity:.45}
-.opt-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.opt-row:last-child{border-bottom:0}
-.opt-row p{margin:0;font-size:14px;color:var(--muted);line-height:1.45}
-.opt-row strong{display:block;color:var(--ink);font-size:16px}
-.switch{position:relative;display:inline-flex;cursor:pointer;flex:none}
-.switch input{position:absolute;opacity:0;width:1px;height:1px}
-.switch .track{width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:background .2s}
-.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--sheet);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
-.switch input:checked + .track{background:var(--print)}
-.switch input:checked + .track::after{transform:translateX(18px)}
-.switch input:focus-visible + .track{outline:2px solid var(--print);outline-offset:2px}
-
-/* Checklist + tips */
-.check{list-style:none;margin:0;padding:6px 0}
-.check label{display:flex;align-items:flex-start;gap:12px;padding:8px 16px;cursor:pointer;line-height:1.5}
-.check input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.5px solid var(--print);border-radius:50%;margin:0;flex:none;background:var(--sheet);cursor:pointer;transition:background .15s}
-.check input:checked{background:var(--lead);border-color:var(--lead)}
-.check input:checked + span{color:var(--muted);text-decoration:line-through}
-.check small{display:block;color:var(--muted);font-size:13px}
-.tips{margin:0;padding:12px 16px 14px 40px;display:flex;flex-direction:column;gap:8px}
-.tips li{padding-left:4px}
-.tips li::marker{font-family:var(--f-num);color:var(--print);font-weight:600}
-
-/* Section picker */
-.trow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
-.trow:last-child{border-bottom:0}
-.trow > div > b{display:block;font-family:var(--f-jp);font-weight:600;font-size:17px}
-.trow > div > b small{font-family:var(--f-num);font-weight:500;color:var(--print);font-size:12px;margin-right:6px}
-.trow > div > span{display:block;color:var(--muted);font-size:14px}
-.meter{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:6px;max-width:220px}
-.meter i{display:block;height:100%;background:var(--print)}
-
 /* Quiz */
-.qtop{display:flex;align-items:center;gap:12px}
-.btn-ghost{background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
-.btn-ghost:hover{border-color:var(--print)}
-.btn-ghost[aria-pressed="true"]{background:var(--print-soft);border-color:var(--print);color:var(--print)}
-.qtitle{font-family:var(--f-form);font-weight:600;letter-spacing:.06em;color:var(--print);flex:1;min-width:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qcount{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
-.qcount .tl{color:var(--print);margin-right:8px}
-.strip{display:flex;flex-wrap:wrap;gap:6px}
-.strip i{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 11px/1 var(--f-num);font-style:normal;color:var(--muted);background:var(--sheet)}
-.strip i.cur{border-color:var(--print);color:var(--print);box-shadow:0 0 0 3px var(--print-soft)}
+.strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-3px;padding:3px}
+.strip::-webkit-scrollbar{display:none}
+.strip i,.strip button{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 15px/1 var(--f-form);font-style:normal;color:var(--muted);background:var(--sheet);padding:0}
+.strip button{cursor:pointer}
+.strip button:hover{border-color:var(--print)}
+.strip .cur{border-color:var(--print);color:var(--print);box-shadow:0 0 0 2px var(--fill)}
 .strip i.ok{background:var(--good);border-color:var(--good);color:var(--sheet)}
 .strip i.ng{background:var(--bad);border-color:var(--bad);color:var(--sheet)}
-.strip i.done{background:var(--lead);border-color:var(--lead);color:var(--lead-ink)}
+.strip .done{background:var(--lead);border-color:var(--lead);color:var(--lead-ink)}
 .qcard{padding:16px}
-.passage{border:1px solid var(--line);border-radius:4px;margin-bottom:18px;background:var(--paper)}
-.passage summary{font-family:var(--f-form);font-weight:600;letter-spacing:.05em;color:var(--print);padding:8px 12px;cursor:pointer;font-size:15px}
+.passage{border:1px solid var(--line);border-radius:4px;margin-bottom:18px;background:var(--print-soft)}
+.passage summary{font-weight:700;padding:9px 14px;cursor:pointer;font-size:15px}
 .passage .ptrans{margin:0 14px 12px;border-top:1px dashed var(--line)}
-.passage .ptrans summary{padding:8px 0 4px;font:600 14px/1.4 var(--f-ui);letter-spacing:0}
+.passage .ptrans summary{padding:8px 0 4px;font:600 14px/1.4 var(--f-ui);color:var(--print)}
 .passage .ptrans p{margin:2px 0 0;font-size:14px;line-height:1.7;color:var(--muted)}
 .ptext{padding:2px 14px 14px;font-size:17px;line-height:2}
 .ptext p{margin:0 0 8px;text-indent:1em}
 .ptext p.ni{text-indent:0}
 .ptext p:last-child{margin-bottom:0}
 .ptext h4{margin:4px 0 8px;text-align:center;font-size:18px}
-.ptext table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:6px 0 10px}
-.ptext th,.ptext td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
-.ptext th{background:var(--print-soft);font-weight:600}
-.pb{display:inline-block;min-width:2.6em;padding:0 6px;border:1.5px solid var(--muted);border-radius:3px;font:600 13px/1.5 var(--f-num);color:var(--muted);text-align:center;text-indent:0}
-.pb.cur{background:var(--print-soft);border-color:var(--print);color:var(--print)}
-.qnum{font-size:13px;color:var(--muted);margin-bottom:8px;display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
-.qnum .ptag{color:var(--print);font-family:var(--f-jp);font-weight:600;font-size:14px}
+.ptext table{border-collapse:collapse;width:100%;font-size:clamp(12px,3.9vw,15px);line-height:1.6;margin:6px 0 10px;background:var(--sheet)}
+.ptext th,.ptext td{border:1px solid var(--line);padding:4px clamp(3px,1.4vw,8px);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.ptext th{background:var(--fill);font-weight:600}
+.ptext .plabel{display:inline-block;margin:16px 0 4px;padding:0 12px;border:1.5px solid var(--print);border-radius:2px;color:var(--print);font:600 17px/1.5 var(--f-form);text-indent:0}
+.ptext .plabel:first-child{margin-top:0}
+.qsub{margin-left:8px;color:var(--muted);font-size:13px;font-family:var(--f-ui)}
+.pb{display:inline-block;min-width:2.6em;padding:0 6px;border:1.5px solid var(--muted);border-radius:2px;font:600 16px/1.4 var(--f-form);color:var(--muted);text-align:center;text-indent:0}
+.pb.cur{background:var(--sheet);border-color:var(--print);color:var(--print)}
+.qnum{font-size:14px;color:var(--muted);margin-bottom:8px;display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap}
+.qnum .ptag{color:var(--print);font-weight:600;font-size:15px}
 .qtools{margin-left:auto;display:flex;gap:6px}
-.qtools .btn-ghost{padding:3px 10px;font-size:13px}
-.prompt{font-size:20px;line-height:2;margin:0 0 14px;text-wrap:pretty}
-.prompt.small{font-size:17px;line-height:1.9}
+.qtools .btn-ghost{min-height:34px;padding:3px 11px;font-size:13px}
+.prompt{font-size:21px;line-height:2;margin:0 0 14px;text-wrap:pretty}
+.prompt.small{font-size:18px;line-height:1.9}
 .word{font-family:var(--f-kyo);font-size:30px;font-weight:600;margin:0 0 10px;line-height:1.5}
+body .word[lang="ja"]{font-family:var(--f-kyo)}
 .audio{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-.play{display:inline-flex;align-items:center;gap:8px;background:var(--print);color:var(--sheet);border:0;border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer}
+.play{display:inline-flex;align-items:center;gap:8px;background:var(--deep);color:var(--deep-ink);border:0;border-radius:4px;min-height:44px;padding:8px 18px;font-weight:700;cursor:pointer}
+.play:hover{filter:brightness(1.12)}
 .play svg{width:16px;height:16px;fill:currentColor}
 .play.on{opacity:.75}
 .note{font-size:14px;color:var(--muted);margin:0 0 12px}
-.situ{background:var(--paper);border-left:3px solid var(--print);padding:8px 12px;margin:0 0 14px;font-size:16px}
+.situ{background:var(--print-soft);border-radius:4px;padding:10px 14px;margin:0 0 14px;font-size:16px}
 .situ .ja{display:block;font-size:17px;margin-top:2px}
-.transcript{background:var(--paper);border-radius:4px;padding:10px 12px;margin:0 0 12px;font-size:16px;line-height:1.9}
+.transcript{background:var(--print-soft);border-radius:4px;padding:10px 14px;margin:0 0 12px;font-size:16px;line-height:1.9}
 .transcript p{margin:0}
-.transcript .sp{font:600 12px/1 var(--f-ui);color:var(--print);margin-right:6px}
+.transcript .sp{font:600 13px/1 var(--f-ui);color:var(--print);margin-right:6px}
+.lp{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:4px;border:1px solid var(--line);background:var(--sheet);color:var(--print);padding:0;margin-right:6px;cursor:pointer;vertical-align:middle;position:relative;top:-1px}
+.lp svg{width:11px;height:11px;fill:currentColor}
+.lp:hover{border-color:var(--print)}
 .opts{display:flex;flex-direction:column;gap:8px}
-.opt{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:9px 12px;cursor:pointer;font-size:18px;line-height:1.7;min-height:54px}
-.opt.long{font-size:16px}
-button.opt:hover{border-color:var(--print)}
+.opt{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:9px 12px;cursor:pointer;font-size:18px;line-height:1.7;min-height:56px}
+.opt.long{font-size:17px}
+button.opt:hover{border-color:var(--print);background:var(--print-soft)}
 div.opt{cursor:default}
 .opt .hid{font-family:var(--f-ui);font-size:15px;color:var(--muted)}
-.bub{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--print);display:grid;place-items:center;font:600 14px/1 var(--f-num);color:var(--print)}
+.bub{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--print);display:grid;place-items:center;font:600 18px/1 var(--f-form);color:var(--print)}
 .opt.picked .bub{background:var(--lead);border-color:var(--lead);color:var(--lead-ink)}
 .opt.picked.anim .bub{animation:fill .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes fill{0%{transform:scale(.7);background:transparent;color:var(--print)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 .opt.right{border-color:var(--good);background:var(--good-soft)}
 .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.opt .mk{font:600 13px/1.2 var(--f-ui);white-space:nowrap}
+.opt .mk{font:600 14px/1.2 var(--f-ui);white-space:nowrap}
 .opt.right .mk{color:var(--good)}
 .opt.wrong .mk{color:var(--bad)}
-.explain{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
-.verdict{font-weight:700;font-size:17px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.explain{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.verdict{font-weight:700;font-size:18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .verdict.ok{color:var(--good)}
 .verdict.ng{color:var(--bad)}
-.verdict .ans{font:500 14px/1 var(--f-num);color:var(--muted)}
+.verdict .ans{font:500 15px/1.3 var(--f-ui);color:var(--muted)}
 .explain p{margin:8px 0 0}
 .explain .full{font-size:18px;line-height:2.1}
 .explain .zh{color:var(--muted);font-size:15px}
 .explain .tip{font-size:15px}
 .qnav{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.btn{appearance:none;border:1px solid var(--ink);border-radius:999px;padding:12px 22px;font-weight:600;font-size:16px;cursor:pointer;background:var(--ink);color:var(--sheet)}
-.btn.alt{background:var(--sheet);color:var(--ink);border-color:var(--line)}
-.btn.alt:hover{border-color:var(--print)}
-.btn.sm{padding:8px 16px;font-size:14px}
+.qnav + .kbd{text-align:right;margin-top:-6px}
+.unans{margin:0;display:flex;align-items:center;justify-content:flex-end;gap:8px 12px;flex-wrap:wrap;font-size:14px;color:var(--bad)}
+.unans .btn-ghost{color:var(--ink)}
 
 /* Results */
-.score{padding:20px 16px;display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.big{font:600 56px/1 var(--f-num);font-variant-numeric:tabular-nums}
-.big small{font-size:24px;color:var(--muted)}
-.score .msg2{flex:1;min-width:180px}
-.score .msg2 b{display:block;font-size:18px}
-.score .msg2 span{color:var(--muted);font-size:14px}
-.parts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.parts span{font:500 13px/1 var(--f-num);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-variant-numeric:tabular-nums}
-.parts span em{font-style:normal;font-family:var(--f-jp)}
+.score{padding:20px 18px;display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;background:var(--deep);color:var(--deep-ink)}
+.big{font:600 72px/.95 var(--f-form)}
+.big small{font-size:32px;opacity:.85}
+.score .msg2{flex:1;min-width:190px}
+.score .msg2 b{display:block;font-size:19px;line-height:1.45;text-wrap:balance}
+.score .msg2 span{font-size:15px;opacity:.9}
+.parts{display:flex;flex-wrap:wrap;gap:4px 18px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.parts span em{font-style:normal;font-family:var(--f-jp);color:var(--ink);margin-right:4px}
+.tbars{list-style:none;margin:0;padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:10px 20px;border-bottom:1px solid var(--line)}
+.tbars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:baseline;font-size:15px;line-height:1.4}
+.tbars b{font:600 17px/1.2 var(--f-form)}
+.tbars .meter{grid-column:1 / -1}
+.res-nav{padding:14px 16px}
+.res-note{padding:12px 16px 0;margin:0}
 .rlist details{border-bottom:1px solid var(--line)}
 .rlist details:last-child{border-bottom:0}
-.rlist summary{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:10px 16px;cursor:pointer;list-style:none}
+.rlist summary{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:11px 16px;cursor:pointer;list-style:none}
+.rlist summary:hover{background:var(--print-soft)}
 .rlist summary::-webkit-details-marker{display:none}
 .rlist .g{font-weight:700}
 .rlist .g.ok{color:var(--good)}
 .rlist .g.ng{color:var(--bad)}
 .rlist .s{font-size:15px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.rlist .s em{font-style:normal;font-family:var(--f-ui);font-size:12px;color:var(--print);margin-right:6px}
-.rlist .r{font:500 12px/1.3 var(--f-num);color:var(--muted);text-align:right;white-space:nowrap}
+.rlist .s em{font-style:normal;font-family:var(--f-ui);font-size:13px;color:var(--print);margin-right:8px}
+.rlist .r{font:600 15px/1.3 var(--f-form);color:var(--muted);text-align:right;white-space:nowrap}
 .rx{padding:0 16px 14px 50px;font-size:15px}
 .rx p{margin:4px 0 0}
 .rx .full{font-size:17px;line-height:2}
 .rx .zh{color:var(--muted)}
+.est{padding:6px 16px 14px;border-bottom:1px solid var(--line)}
+.est table{width:100%;border-collapse:collapse;font-size:15px}
+.est th,.est td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.est td{font:500 17px/1.3 var(--f-form);font-variant-numeric:tabular-nums}
+.est td b{font-size:22px;font-weight:600}
+.est th:first-child{text-align:left;white-space:normal;padding-left:0}
+.est td:last-child,.est th:last-child{padding-right:0}
+.est thead th{font-weight:400;font-size:13px;color:var(--muted)}
+.est tbody th{font-weight:600}
+.est td.ok b{color:var(--good)}
+.est td.ng b{color:var(--bad)}
+.est td.na{font:400 14px/1.4 var(--f-ui);color:var(--muted);text-align:left}
+.est tr.tot th,.est tr.tot td{border-bottom:0}
+.est tr.tot th{font-weight:700}
+.verdict-line{margin:10px 0 2px;font-weight:700;font-size:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.verdict-line.ok{color:var(--good)}
+.verdict-line.ng{color:var(--bad)}
+.verdict-line small{font-weight:400;font-size:14px;color:var(--muted)}
+.est .note{margin:6px 0 0;font-size:13px}
 
-/* Flashcards */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
-.chip[aria-pressed="true"]{background:var(--lead);border-color:var(--lead);color:var(--lead-ink)}
-.chip small{font-family:var(--f-num);margin-left:4px;opacity:.75}
-.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--print)}
-.fcard{min-height:310px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:36px 20px 28px;cursor:pointer;position:relative;gap:8px;background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--print-soft) 35px 36px)}
-.fpos{color:var(--print);font-size:14px}
+/* Flashcards: words sit in the squares of a kanji practice notebook */
+.fcard{min-height:330px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:52px 20px 28px;cursor:pointer;position:relative;gap:10px}
+.fpos{color:var(--muted);font-size:14px}
 .fword{font-family:var(--f-kyo);font-weight:600;font-size:clamp(40px,12vw,60px);line-height:1.2;overflow-wrap:anywhere}
+body .fword[lang="ja"]{font-family:var(--f-kyo)}
+.fword.boxed{display:flex;flex-wrap:wrap;justify-content:center;font-size:min(56px,calc((100vw - 84px) / var(--n) / 1.36));line-height:1}
+.fword.boxed i{font-style:normal;width:1.36em;height:1.36em;display:grid;place-items:center;border:1px solid var(--print);margin-left:-1px;
+  background:linear-gradient(var(--fill),var(--fill)) center/1px 100% no-repeat,linear-gradient(var(--fill),var(--fill)) center/100% 1px no-repeat}
 .fread{font-family:var(--f-jp);font-size:22px;color:var(--print)}
 .fzh{font-size:24px;font-weight:700}
-.fex{font-size:17px;line-height:2;max-width:30ch}
-.fex small{display:block;font-family:var(--f-ui);color:var(--muted);font-size:14px;line-height:1.5}
+.fex{font-size:18px;line-height:2;max-width:30ch}
+.fex small{display:block;font-family:var(--f-ui);color:var(--muted);font-size:15px;line-height:1.5}
 .hint{font-size:14px;color:var(--muted)}
-.say{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--sheet);display:grid;place-items:center;cursor:pointer}
+.say{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:4px;border:1px solid var(--line);background:var(--sheet);display:grid;place-items:center;cursor:pointer}
+.say:hover,.say-sm:hover,.wp-say:hover{border-color:var(--print)}
 .say svg{width:18px;height:18px;fill:var(--print)}
 .cbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cbtns .btn{width:100%}
-.done-card{padding:28px 16px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.cards-kbd{text-align:center}
+.done-card{padding:32px 16px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
 .done-card p{margin:0}
+.done-card p b{font-size:19px}
 .done-card .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.gword{font-family:var(--f-jp);font-size:clamp(28px,8vw,40px)}
+body .gword[lang="ja"]{font-family:var(--f-jp)}
+.fconn{font-size:16px;display:flex;gap:4px 8px;align-items:baseline;flex-wrap:wrap;justify-content:center}
+.fconn span:first-child{color:var(--muted);font-size:14px}
+.ftip{font-size:15px;line-height:1.6;background:var(--print-soft);border-radius:4px;padding:8px 12px;max-width:34ch;text-align:left}
+.ftag{position:absolute;top:18px;left:16px;font:600 14px/1 var(--f-ui);color:var(--print)}
 
 /* Grammar reference */
-.search{display:block;width:100%;border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:var(--sheet);font-size:16px}
+.search{display:block;width:100%;border:1px solid var(--line);border-radius:4px;padding:11px 16px;background:var(--sheet);font-size:16px}
 .search:focus{outline:2px solid var(--print);outline-offset:1px}
 .glist details{border-bottom:1px solid var(--line)}
 .glist details:last-child{border-bottom:0}
-.glist summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:11px 16px;cursor:pointer;list-style:none}
+.glist summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:12px 16px;cursor:pointer;list-style:none}
+.glist summary:hover{background:var(--print-soft)}
 .glist summary::-webkit-details-marker{display:none}
-.glist summary b{font-family:var(--f-jp);font-weight:600;font-size:18px}
+.glist summary b{font-family:var(--f-jp);font-weight:600;font-size:19px}
 .glist summary span{grid-column:1 / -1;color:var(--muted);font-size:15px;min-width:0}
-.glist summary i{grid-row:1;grid-column:2;font-style:normal;font-size:12px;color:var(--print);white-space:nowrap}
+.glist summary i{grid-row:1;grid-column:2;font-style:normal;font-size:13px;color:var(--muted);white-space:nowrap}
 .gx{padding:0 16px 14px;display:flex;flex-direction:column;gap:6px}
 .gx .row{display:grid;grid-template-columns:3.5em 1fr;gap:8px;font-size:15px}
-.gx .row > span:first-child{color:var(--print);font-size:13px;padding-top:2px}
-.gx .ex{font-size:17px;line-height:2}
-.gx .ex small{display:block;font-family:var(--f-ui);color:var(--muted);font-size:14px;line-height:1.5}
-.gx .warn{background:var(--print-soft);border-radius:4px;padding:6px 10px;font-size:14px}
+.gx .row > span:first-child{color:var(--muted);font-size:14px;padding-top:1px}
+.gx .ex{font-size:18px;line-height:2}
+.gx .ex small{display:block;font-family:var(--f-ui);color:var(--muted);font-size:15px;line-height:1.5}
+.gx .warn{background:var(--print-soft);border-radius:4px;padding:8px 12px;font-size:15px}
 .empty{padding:20px 16px;color:var(--muted);text-align:center}
-.say-sm{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--sheet);cursor:pointer;vertical-align:middle;margin-left:6px}
+.say-sm{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:4px;border:1px solid var(--line);background:var(--sheet);cursor:pointer;vertical-align:middle;margin-left:6px}
 .say-sm svg{width:14px;height:14px;fill:var(--print)}
 
 /* Exam info */
+.info-col{display:flex;flex-direction:column;gap:16px;min-width:0}
 .itable{width:100%;border-collapse:collapse;font-size:15px}
-.itable th,.itable td{border-bottom:1px solid var(--line);padding:9px 16px;text-align:left;vertical-align:top}
+.itable th,.itable td{border-bottom:1px solid var(--line);padding:10px 16px;text-align:left;vertical-align:top}
 .itable tr:last-child th,.itable tr:last-child td{border-bottom:0}
-.itable th{font-weight:600;white-space:nowrap;color:var(--print);font-size:14px;width:1%}
+.itable th{font-weight:600;color:var(--ink);font-size:15px;width:42%}
 .itable td small{display:block;color:var(--muted);font-size:13px}
-.types{margin:0;padding:10px 16px 12px 36px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.info-note{border-top:1px solid var(--line)}
+.types-h{display:block;padding:14px 16px 0;font-weight:600;font-size:16px}
+.types{margin:0;padding:8px 16px 14px 36px;display:flex;flex-direction:column;gap:4px;font-size:15px;border-bottom:1px solid var(--line)}
 .types li::marker{color:var(--print)}
 .types [lang="ja"]{font-weight:600}
-.warnbox{border:1px solid var(--bad);background:var(--bad-soft);border-radius:6px;padding:12px 16px;font-size:15px}
+.warnbox{border:1px solid var(--bad);background:var(--bad-soft);border-radius:4px;padding:12px 16px;font-size:15px}
 .warnbox b{color:var(--bad)}
 .src{font-size:13px;color:var(--muted);margin:0;padding:10px 16px 14px;border-top:1px solid var(--line)}
+.types + .src{border-top:0}
 .src a{word-break:break-all}
+
+/* 完整模考: the screen between sections */
+.fullbreak{padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+.fb-msg{margin:0;font-size:15px;line-height:1.7}
+.secs{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.secs li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.secs li:last-child{border-bottom:0}
+.secs li b{font-weight:600;font-size:17px}
+.secs li span{font-size:14px;color:var(--muted);text-align:right;white-space:nowrap}
+.secs li em{grid-column:1 / -1;font-style:normal;font-size:14px;color:var(--muted)}
+.secs li.cur{background:var(--print-soft)}
+.secs li.cur em{color:var(--print);font-weight:600}
+.fullbreak .row{display:flex;justify-content:flex-end}
 
 /* Word lookup: Japanese words can be tapped for the Chinese meaning */
 .w{cursor:pointer;border-radius:2px;-webkit-tap-highlight-color:transparent}
@@ -353,28 +514,29 @@ div.opt{cursor:default}
 .w.on{background:var(--lead);color:var(--lead-ink);box-shadow:0 0 0 2px var(--lead);text-decoration:none}
 .w.on rt{color:var(--lead-ink)}
 [data-look="off"] .w,[data-look="pre"] :is(.opts,.tg,.word) .w{cursor:inherit}
-.lookhint{margin:0;font-size:13px;color:var(--muted);text-align:center}
-.wpop{position:fixed;z-index:30;width:340px;max-width:calc(100vw - 24px);background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);overflow:hidden;font-family:var(--f-ui)}
+.lookhint{margin:0;font-size:13px;color:var(--muted);text-align:center;text-wrap:pretty}
+.wpop{position:fixed;z-index:30;width:340px;max-width:calc(100vw - 24px);background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:4px;box-shadow:0 12px 32px rgba(16,24,48,.22);overflow:hidden;font-family:var(--f-ui)}
 .wpop[hidden]{display:none}
-.wp-band{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--print);color:var(--sheet);font:600 14px/1 var(--f-form);letter-spacing:.08em;padding-left:16px;min-height:38px}
-.wp-x{width:44px;height:38px;border:0;background:none;color:inherit;font-size:16px;cursor:pointer}
+.wp-band{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--deep);color:var(--deep-ink);font:600 15px/1 var(--f-ui);padding-left:16px;min-height:40px}
+.wp-x{width:44px;height:40px;border:0;background:none;color:inherit;font-size:16px;cursor:pointer}
+.wp-x:focus-visible{outline-color:#fff;outline-offset:-4px}
 .wp-body{padding:12px 16px 14px;display:flex;flex-direction:column;gap:6px;max-height:min(62vh,480px);overflow:auto}
 .wp-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .wp-word{font:600 28px/1.25 var(--f-kyo);overflow-wrap:anywhere}
-.wp-yomi{display:block;font-family:var(--f-jp);color:var(--print);font-size:16px;margin-top:2px}
-.wp-say{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--sheet);display:grid;place-items:center;cursor:pointer}
+.wp-yomi{display:block;font-family:var(--f-jp);color:var(--print);font-size:17px;margin-top:2px}
+.wp-say{flex:none;width:40px;height:40px;border-radius:4px;border:1px solid var(--line);background:var(--sheet);display:grid;place-items:center;cursor:pointer}
 .wp-say svg{width:18px;height:18px;fill:var(--print)}
-.wp-form{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline}
+.wp-form{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline}
 .wp-form [lang="ja"]{color:var(--ink);font-size:15px;font-family:var(--f-jp)}
 .wp-steps{flex-basis:100%;color:var(--print)}
 .wp-zh{font-size:20px;font-weight:700;line-height:1.4}
 .wp-note{margin:0;font-size:15px;line-height:1.6}
-.wp-ex{margin:2px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:16px;line-height:1.9}
-.wp-ex small{display:block;font-size:13px;color:var(--muted);line-height:1.5}
-.wp-sub{margin:2px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted);display:flex;gap:4px 8px;flex-wrap:wrap}
+.wp-ex{margin:2px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:16px;line-height:1.9}
+.wp-ex small{display:block;font-size:14px;color:var(--muted);line-height:1.5}
+.wp-sub{margin:2px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;gap:4px 8px;flex-wrap:wrap}
 .wp-sub b{color:var(--ink);font-family:var(--f-jp)}
 .wp-act{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;flex-wrap:wrap}
-.wp-save{display:inline-flex;align-items:center;gap:8px;min-height:38px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);padding:6px 14px 6px 8px;font-size:14px;cursor:pointer}
+.wp-save{display:inline-flex;align-items:center;gap:8px;min-height:40px;border:1px solid var(--line);border-radius:4px;background:var(--sheet);color:var(--ink);padding:6px 14px 6px 10px;font-size:14px;cursor:pointer}
 .wp-save:hover{border-color:var(--print)}
 .wp-save i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--print);flex:none}
 .wp-save[aria-pressed="true"] i{background:var(--lead);border-color:var(--lead)}
@@ -382,10 +544,25 @@ div.opt{cursor:default}
 .wp-more{font-size:13px;color:var(--muted)}
 @keyframes wfill{from{transform:scale(.4)}to{transform:none}}
 @keyframes sheet-up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-/* Phone: the card rises from the bottom like a sheet; larger screens get a card beside the word */
+
+/* Phone */
 @media (max-width:639px){
-  .wpop{left:0;right:0;bottom:0;width:auto;max-width:none;border-radius:12px 12px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom);animation:sheet-up .22s cubic-bezier(.2,.8,.2,1)}
+  /* language and theme: one button each, naming what it switches to */
+  .seg button[aria-pressed="true"]{display:none}
+  .seg button{color:var(--ink)}
+  /* 下一題 stays at the bottom edge while a long explanation scrolls */
+  .wrap[data-view^="quiz"] .qnav{position:sticky;bottom:0;z-index:5;margin:0 calc(-1 * var(--gut));padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+  .wrap[data-view^="quiz"] .qnav .btn{flex:1}
+  .qnum > span:nth-child(2){order:3;flex-basis:100%}
+  .trow .tt b small{display:block;line-height:1.3}
+  .wpop{left:0;right:0;bottom:0;width:auto;max-width:none;border-radius:4px 4px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom);animation:sheet-up .22s cubic-bezier(.2,.8,.2,1)}
   .wp-body{max-height:55vh}
+}
+@media (max-width:359px){
+  .wrap{--gut:12px}
+  .brand{font-size:16px;gap:6px}
+  .seg button{padding:4px 9px}
+  .trow{gap:4px 10px;padding:12px}
 }
 
 /* Keyboard hints only where there is a keyboard and mouse */
@@ -394,164 +571,87 @@ div.opt{cursor:default}
   .w:hover{text-decoration:underline dotted var(--print);text-decoration-thickness:1.5px;text-underline-offset:5px}
   [data-look="off"] .w:hover,[data-look="pre"] :is(.opts,.tg,.word) .w:hover{text-decoration:none}
 }
+@media (pointer:coarse){.strip button{width:34px;height:34px}}
 
-/* Tablet: wider sheet, practice modes in two columns */
+/* Tablet */
 @media (min-width:640px){
-  .wrap{max-width:760px;padding:28px 24px 32px;gap:20px}
-  .home-main,.home-side{gap:20px}
-  .modes{display:grid;grid-template-columns:1fr 1fr}
-  .modes .mode{border-bottom:1px solid var(--line)}
-  .modes .mode.primary{grid-column:1 / -1}
-  .modes .mode:not(.primary):nth-child(odd){border-right:1px solid var(--line)}
-  .modes .mode:not(.primary) .go{display:none}
-  .modes .mode:not(.primary):last-child:nth-child(odd){grid-column:1 / -1;border-right:0}
-  .home-side{display:grid;grid-template-columns:1fr 1fr;align-items:start}
-  .qcard{padding:20px 24px}
-  .prompt{font-size:21px}
-  .fcard{min-height:360px}
+  .wrap{max-width:760px;padding:20px 24px 32px;gap:22px}
+  .foot{max-width:760px}
+  .brand{font-size:20px}
+  .hero{padding:26px 28px 20px}
+  .hero h2{font-size:34px}
+  .hero .why{font-size:16px}
+  .spine{min-height:250px;padding:22px 4px 18px}
+  .sp-name{font-size:40px}
+  .sp-num{font-size:14px}
+  .mocks{grid-template-columns:1fr 1fr}
+  .mock{padding:18px 20px}
+  .mock:nth-child(2){border-left:1px solid var(--line)}
+  .rec{grid-column:1 / -1;padding:18px 20px 14px}
+  .tools{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tool{padding:16px 16px 18px}
+  .strip{flex-wrap:wrap;overflow:visible}
+  .qcard{padding:22px 24px}
+  .fcard{min-height:380px}
+  .fword.boxed{font-size:min(68px,calc(640px / var(--n) / 1.36))}
   .opts.grid2{display:grid;grid-template-columns:1fr 1fr}
-  .wrap[data-view="result"]{max-width:860px}
-  .wrap[data-view="info"]{max-width:860px}
+  .tbars{gap:12px 32px;padding:16px}
+  .score{padding:26px 28px}
+  .wrap[data-view="result"],.wrap[data-view="info"],.wrap[data-view="sec"]{max-width:860px}
+  .sec-page{display:grid;grid-template-columns:104px minmax(0,1fr);gap:24px;align-items:start}
+  .sec-page > .spine{display:flex;min-height:330px;border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:default;position:sticky;top:20px}
+  .trow{padding:15px 20px;column-gap:20px}
 }
 
-/* Desktop: home in two columns; reading like the test book, passage left and answers right */
+/* Desktop: home on one board; reading like the test book, passage left and answers right */
 @media (min-width:1024px){
-  .wrap[data-view="home"]{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
-  .wrap[data-view="home"] .home-side{display:flex;position:sticky;top:24px}
-  .wrap[data-view="home"] .prefs{grid-column:1 / -1;margin-bottom:-8px}
+  .wrap[data-view="home"]{max-width:1140px;gap:28px}
+  .board{grid-template-columns:minmax(0,1.62fr) repeat(4,minmax(0,.6fr));min-height:430px}
+  .hero{grid-column:auto;padding:30px 34px 24px}
+  .hero h2{font-size:38px}
+  .hero .btn{margin-top:18px;padding:12px 32px;font-size:17px}
+  .next{margin:24px 0 20px}
+  .spine:nth-child(2){border-left:0}
+  .spine{padding:30px 4px 24px}
+  .sp-name{font-size:52px}
+  .sp-num{font-size:15px}
+  .sp-num b{font-size:26px}
+  .sp-num b small{font-size:18px}
+  .mocks:has(.rec){grid-template-columns:1fr 1fr 1.25fr}
+  .mocks .rec{grid-column:auto;border-left:1px solid var(--line)}
+  .mocks .mock{border-bottom:0;align-items:start;align-content:stretch;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);padding:20px 22px}
+  .mocks .mock b{font-size:19px}
+  .mocks .mock .ds{font-size:15px}
+  .mocks .mock .btn{grid-column:1;grid-row:3;justify-self:start;margin-top:10px}
+  .more{grid-template-columns:1fr 1fr;gap:20px}
+  .more > div{gap:20px}
   .wrap[data-view="quiz-p"]{max-width:1180px}
   .qcard.has-p{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start;overflow:visible;padding:24px}
   .qcard.has-p .passage{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;margin:0}
   .wrap[data-view="grammar"]{max-width:900px}
-  .wrap[data-view="info"]{max-width:1000px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-  .wrap[data-view="info"] > .qtop,.wrap[data-view="info"] > .prefs{grid-column:1 / -1}
-  .info-col{display:flex;flex-direction:column;gap:20px;min-width:0}
+  .wrap[data-view="sec"]{max-width:960px}
+  .sec-page{grid-template-columns:140px minmax(0,1fr);gap:32px}
+  .sec-page > .spine{min-height:430px}
+  .wrap[data-view="info"]{max-width:1040px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .wrap[data-view="info"] > .qtop,.wrap[data-view="info"] > .top{grid-column:1 / -1}
+  .info-col{gap:20px}
 }
-.info-col{display:flex;flex-direction:column;gap:16px;min-width:0}
-
-@media (max-width:400px){
-  .mode{grid-template-columns:62px 1fr}
-  .mode .go{display:none}
-  .stat{padding:10px 12px}
-  .prompt{font-size:19px}
-  .count b{font-size:38px}
+/* Large screens: the home board and its type grow instead of leaving wide empty sides */
+@media (min-width:1440px){
+  .wrap[data-view="home"]{max-width:1280px}
+  .board{min-height:500px}
+  .hero{padding:38px 42px 28px}
+  .hero h2{font-size:44px}
+  .hero .why,.next button{font-size:17px}
+  .next button{min-height:50px}
+  .sp-name{font-size:60px}
+  .h2{font-size:20px}
+  .tool b{font-size:18px}
+  .tool span{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
-/* Today panel: streak, daily goal, phase advice and today's tasks */
-.today .goal{padding:12px 16px 14px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
-.goal-top{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
-.streak,.goal-n{font-size:14px;color:var(--muted)}
-.streak b,.goal-n b{font:600 22px/1 var(--f-num);color:var(--ink);font-variant-numeric:tabular-nums;margin-right:2px}
-.goal-n small{font-size:12px}
-.goal-set{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-.goal-set span{margin-right:2px}
-.goal-set .chip{padding:3px 11px;font:600 13px/1.4 var(--f-num)}
-.phase{margin:0;font-size:14px;line-height:1.55;background:var(--print-soft);border-radius:4px;padding:8px 10px}
-.tasks{list-style:none;margin:0;padding:0}
-.tasks li{border-bottom:1px solid var(--line)}
-.tasks li:last-child{border-bottom:0}
-.tasks button{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;width:100%;padding:11px 16px;border:0;background:none;text-align:left;cursor:pointer}
-.tasks button:hover:not([disabled]){background:var(--print-soft)}
-.tasks button[disabled]{cursor:default}
-.tk{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--print);display:grid;place-items:center;font:600 12px/1 var(--f-num);color:var(--print)}
-.tasks .tx{min-width:0}
-.tasks .tx b{display:block;font-size:16px;line-height:1.35}
-.tasks .tx small{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin-top:1px}
-.tasks .go{font:600 20px/1 var(--f-form);color:var(--print)}
-.tasks li.done .tk{background:var(--lead);border-color:var(--lead);color:var(--lead-ink)}
-.tasks li.done .tx b{color:var(--muted);text-decoration:line-through}
-.tasks li.done .go,.tasks button[disabled] .go{opacity:.35}
-
-/* Mock history */
-.hist{display:flex;gap:8px;padding:14px 16px 12px;align-items:flex-end}
-.hb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
-.hb .col{width:100%;max-width:34px;height:80px;background:var(--print-soft);border-radius:3px;display:flex;align-items:flex-end;overflow:hidden}
-.hb .col i{display:block;width:100%;background:var(--print)}
-.hb b{font:600 13px/1.2 var(--f-num)}
-.hb small{font-size:11px;color:var(--muted);line-height:1.3;white-space:nowrap}
-.hb em{font:normal 600 11px/1.3 var(--f-num);white-space:nowrap}
-.hb em.ok{color:var(--good)}
-.hb em.ng{color:var(--bad)}
-
-/* Score estimate */
-.est{padding:6px 16px 14px;border-bottom:1px solid var(--line)}
-.est table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-.est th,.est td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-.est th:first-child{text-align:left;white-space:normal;padding-left:0}
-.est td:last-child,.est th:last-child{padding-right:0}
-.est thead th{font-weight:600;font-size:12px;color:var(--print)}
-.est tbody th{font-weight:600;font-size:14px}
-.est td.ok b{color:var(--good)}
-.est td.ng b{color:var(--bad)}
-.est td.ok,.est td.ng{font-family:var(--f-num)}
-.est td.na{color:var(--muted);text-align:left}
-.est tr.tot th,.est tr.tot td{border-bottom:0;font-weight:700}
-.verdict-line{margin:10px 0 2px;font-weight:700;font-size:17px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
-.verdict-line.ok{color:var(--good)}
-.verdict-line.ng{color:var(--bad)}
-.verdict-line small{font-weight:400;font-size:14px;color:var(--muted)}
-.est .note{margin:6px 0 0;font-size:13px}
-
-/* 完整模考: the screen between sections */
-.fullbreak{padding:18px 16px;display:flex;flex-direction:column;gap:14px}
-.fb-msg{margin:0;font-size:15px;line-height:1.65}
-.secs{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.secs li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 14px;border-bottom:1px solid var(--line)}
-.secs li:last-child{border-bottom:0}
-.secs li b{font-weight:600;font-size:15px}
-.secs li span{font:500 13px/1.6 var(--f-num);color:var(--muted);text-align:right;white-space:nowrap}
-.secs li em{grid-column:1 / -1;font-style:normal;font-size:13px;color:var(--muted)}
-.secs li.cur{background:var(--print-soft)}
-.secs li.cur em{color:var(--print);font-weight:600}
-.fullbreak .row{display:flex;justify-content:flex-end}
-.qcount .tl.warn{color:var(--bad);font-weight:600}
-.unans{margin:0;display:flex;align-items:center;justify-content:flex-end;gap:8px 12px;flex-wrap:wrap;font-size:14px;color:var(--bad)}
-.unans .btn-ghost{color:var(--ink)}
-.strip button{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 11px/1 var(--f-num);color:var(--muted);background:var(--sheet);padding:0;cursor:pointer}
-.strip button:hover{border-color:var(--print)}
-.strip button.done{background:var(--lead);border-color:var(--lead);color:var(--lead-ink)}
-.strip button.cur{border-color:var(--print);color:var(--print);box-shadow:0 0 0 3px var(--print-soft)}
-.strip button.cur.done{color:var(--lead-ink)}
-@media (pointer:coarse){.strip button{width:32px;height:32px;font-size:12px}}
-.btn-ghost[aria-expanded="true"]{background:var(--print-soft);border-color:var(--print);color:var(--print)}
-
-/* Grammar cards in 今日複習 */
-.gword{font-family:var(--f-jp);font-size:clamp(28px,8vw,40px)}
-.fconn{font-size:15px;display:flex;gap:4px 8px;align-items:baseline;flex-wrap:wrap;justify-content:center}
-.fconn span:first-child{color:var(--print);font-size:13px}
-.ftip{font-size:14px;line-height:1.55;background:var(--print-soft);border-radius:4px;padding:6px 10px;max-width:34ch;text-align:left}
-.ftag{position:absolute;top:14px;left:14px;font:600 12px/1 var(--f-ui);color:var(--print);border:1px solid var(--print);border-radius:999px;padding:4px 9px}
-
-/* 題型攻略 */
-.guide{margin-top:8px}
-.guide summary{display:inline-block;font-size:13px;color:var(--print);cursor:pointer;list-style:none}
-.guide summary::-webkit-details-marker{display:none}
-.guide summary::before{content:"＋ "}
-.guide[open] summary::before{content:"－ "}
-.gd{margin:6px 0 2px;font-size:14px;line-height:1.6;color:var(--ink)}
-.gd dt{font-weight:700;color:var(--print);font-size:13px;margin-top:8px}
-.gd dt:first-child{margin-top:0}
-.gd dd{margin:2px 0 0}
-.gd ul{margin:0;padding-left:1.2em}
-.gd li{margin:2px 0}
-.guide-box{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:0 0 14px}
-.trow > .btn{align-self:start;margin-top:4px}
-
-/* Listening script: replay one line */
-.lp{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--sheet);color:var(--print);padding:0;margin-right:6px;cursor:pointer;vertical-align:middle;position:relative;top:-1px}
-.lp svg{width:11px;height:11px;fill:currentColor}
-.lp:hover{border-color:var(--print)}
-
-/* Export / import records */
-.rec-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
-.filebtn{position:relative;overflow:hidden}
-.filebtn input{position:absolute;inset:0;opacity:0;font-size:0;cursor:pointer}
-.filebtn:focus-within{outline:2px solid var(--print);outline-offset:2px}
-#rec-msg{margin:0;color:var(--good)}
-#rec-msg.ng{color:var(--bad)}
-#rec-msg:empty{display:none}
 </style>
 </head>
 <body>
@@ -5585,7 +5685,7 @@ function applyTheme(){
   if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme");
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
     if (!m.dataset.orig) m.dataset.orig = m.content;
-    m.content = t ? (t === "dark" ? "#121418" : "#f3f2ee") : m.dataset.orig;
+    m.content = t ? (t === "dark" ? "#10131a" : "#eaeef4") : m.dataset.orig;
   });
 }
 function applyLang(){
@@ -5595,14 +5695,16 @@ function applyLang(){
   if (f) f.textContent = tx("本站題目、單字與文法說明皆為自編練習內容，非日本語能力試驗官方試題。日本語能力試驗（JLPT）由國際交流基金會與日本國際教育支援協會主辦，台灣由語言訓練測驗中心（LTTC）辦理；本站與上述單位無關。",
     "このサイトの問題・単語・文法解説はすべてオリジナルの練習用で、日本語能力試験の公式問題ではありません。日本語能力試験（JLPT）は国際交流基金と日本国際教育支援協会が主催し、台湾では語言訓練測験中心（LTTC）が実施しています。このサイトはこれらの団体とは関係ありません。");
 }
+/* The same row on top of every view. Home carries the site's name with the level inside it; other views carry the way back. */
 function prefsHTML(){
   const th = currentTheme();
   const b = (act, v, on, label, l) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${on}"${l ? ` lang="${l}"` : ""}>${label}</button>`;
-  return `<div class="prefs">
-    ${levelMenuHTML()}
+  const home = view === "home" || view === "loading", C = LEVEL_CONF[wantLevel || LV.key];
+  const left = home ? `<h1 class="vh">${tx(`日檢 ${C.label} 考前衝刺`, `JLPT ${C.label} 直前対策`)}</h1><div class="brand"><span aria-hidden="true">${tx("日檢", "JLPT")}</span>${levelMenuHTML()}<span aria-hidden="true">${tx("考前衝刺", "直前対策")}</span></div>` : `${back()}${levelMenuHTML()}`;
+  return `<div class="top">${left}<div class="prefs">
     <div class="seg" role="group" aria-label="${tx("介面語言", "表示言語")}">${b("lang", "zh", lang === "zh", "中文", "zh-Hant")}${b("lang", "ja", lang === "ja", "日本語", "ja")}</div>
     <div class="seg" role="group" aria-label="${tx("外觀", "表示モード")}">${b("theme", "light", th === "light", tx("淺色", "ライト"))}${b("theme", "dark", th === "dark", tx("深色", "ダーク"))}</div>
-  </div>`;
+  </div></div>`;
 }
 /* Level menu: a button that opens a list of N5–N1 */
 let wantLevel = null, loadFailed = false;
@@ -6139,7 +6241,7 @@ function renderFullBreak(){
     : tx("照正式考試的節次和時間，每一節倒數計時，時間到會自動交卷。交卷前可以改答案，也可以點上面的題號跳題；解析和查字要全部考完才看得到。聽解會自動播放（正式考試只播一次，這裡可以重播）。",
          "本番と同じ科目順・時間で、科目ごとにカウントダウンします。時間になると自動で提出されます。提出前なら答えを変えられ、上の番号で移動できます。解説と辞書はすべて終わってから使えます。聴解は自動で再生されます（本番は一回だけですが、ここでは再生し直せます）。");
   $app.innerHTML = `${prefsHTML()}
-    <div class="qtop">${back()}<div class="qtitle">${tx("完整模考", "本番形式の模試")}</div></div>
+    <div class="qtop"><h1 class="qtitle">${tx("完整模考", "本番形式の模試")}</h1></div>
     <section class="sheet fullbreak">
       <p class="fb-msg">${msg}</p>
       <ol class="secs">${rows}</ol>
@@ -6295,13 +6397,14 @@ function renderQuiz(anim, justPicked){
   const hint = quiz.exam ? tx("交卷前都可以改答案；點上面的題號可以跳回去。", "提出前なら答えを変えられます。上の番号で前の問題に戻れます。")
     : a ? tx("點日文單字可以看中文和說明。", "単語をタップすると中国語の意味と説明が出ます。") : tx("點日文單字可以看中文和說明；選項和畫底線的字要作答後才能查。", "単語をタップすると中国語の意味と説明が出ます。選択肢と下線の語は解答後に調べられます。");
   $app.innerHTML = `${prefsHTML()}
-    <div class="qtop">${back()}<div class="qtitle" lang="ja">${esc(quizTitle())}</div>
+    <div class="qtop"><h1 class="qtitle" lang="ja">${esc(quizTitle())}</h1>
       <div class="qcount">${quiz.exam ? `<span class="tl${quiz.full && secLeft() < 5 * 60000 ? " warn" : ""}" id="clock">${clockText()}</span>` : ""}${quiz.i - from + 1}/${to - from}</div></div>
     <div class="strip"${quiz.exam ? ` role="group" aria-label="${tx("題號", "問題番号")}"` : ' aria-hidden="true"'}>${strip}</div>
     <section class="sheet qcard${it.passage ? " has-p" : ""}">${it.passage ? passageHTML(it) : ""}<div>${head}${body}</div></section>
     ${unans}${nav}
     <p class="lookhint">${hint}</p>
     <p class="kbd">${tx("鍵盤：", "キー：")}<kbd>1</kbd>–<kbd>4</kbd> ${tx("作答", "で解答")}　<kbd>Enter</kbd> ${tx("下一題", "で次へ")}${AUDIO_TYPES.has(it.type) ? `　<kbd>${tx("空白鍵", "スペース")}</kbd> ${tx("播放", "で再生")}` : ""}</p>`;
+  const row = $app.querySelector(".strip"), dot = row.children[quiz.i - from]; if (row.scrollWidth > row.clientWidth) row.scrollLeft = dot.offsetLeft - row.offsetLeft - (row.clientWidth - dot.offsetWidth) / 2;
   if (justPicked && !reduceMotion){ const p = $app.querySelector(".opt.picked"); if (p) p.classList.add("anim"); }
   if (justPicked){ const nb = document.getElementById("nextbtn"); if (nb) nb.focus({preventScroll:true}); const ex = $app.querySelector(".explain"); if (ex && ex.getBoundingClientRect().top > innerHeight - 80) ex.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"nearest"}); }
   if (anim && AUDIO_TYPES.has(it.type) && hasJa() && !a) setTimeout(() => {
@@ -6351,17 +6454,17 @@ function renderResult(first){
     pruneDays(); save();
   }
   const wrongN = n - ok;
-  const used = quiz.full ? "" : quiz.exam ? `・${tx("用時", "所要時間")} ${mmss(quiz.end - quiz.start)}` : "";
+  const used = quiz.full ? "" : quiz.exam ? `${tx("，用時", "、所要時間")} ${mmss(quiz.end - quiz.start)}` : "";
   const secTimes = quiz.full ? `<div class="parts">${quiz.sections.map(s => `<span><em lang="ja">${s.name}</em> ${s.skipped ? tx("略過", "スキップ") : `${mmss((s.end || quiz.end) - s.start)}／${s.min}:00${s.timeUp ? tx("・時間到", "・時間切れ") : ""}`}</span>`).join("")}</div>` : "";
   $app.innerHTML = `${prefsHTML()}
-    <div class="qtop">${back()}<div class="qtitle" lang="ja">${esc(quizTitle())}・${tx("結果", "結果")}</div></div>
+    <div class="qtop"><h1 class="qtitle" lang="ja">${esc(quizTitle())}${tx("：結果", "：結果")}</h1></div>
     <section class="sheet">
       <div class="score"><div class="big">${ok}<small>/${n}</small></div><div class="msg2"><b>${msg}</b><span>${tx("正確率", "正答率")} ${pct}%${used}</span></div></div>
       ${secTimes}
       ${est ? estHTML(est) : Object.keys(bySec).length > 1 ? `<div class="parts">${Object.entries(bySec).map(([k,v]) => `<span><em lang="ja">${k}</em> ${v[0]}/${v[1]}</span>`).join("")}</div>` : ""}
-      <div class="parts">${Object.entries(byType).map(([t,v]) => `<span><em lang="ja">${TYPES[t].name}</em> ${v[0]}/${v[1]}</span>`).join("")}</div>
-      ${mockish ? `<p class="note" style="padding:12px 16px 0;margin:0">${passNote()}</p>` : ""}
-      <div class="qnav" style="padding:14px 16px">
+      <ul class="tbars">${Object.entries(byType).map(([t,v]) => `<li><span lang="ja">${TYPES[t].name}</span><b>${v[0]}/${v[1]}</b><span class="meter" aria-hidden="true"><i style="width:${Math.round(v[0] / v[1] * 100)}%"></i></span></li>`).join("")}</ul>
+      ${mockish ? `<p class="note res-note">${passNote()}</p>` : ""}
+      <div class="qnav res-nav">
         ${wrongN ? `<button class="btn alt" data-act="retry">${tx(`重練這次的錯題（${wrongN}）`, `今回の間違いを復習（${wrongN}）`)}</button>` : ""}
         <button class="btn" data-act="again">${mockish ? tx("再考一次", "もう一度受ける") : tx("再練 10 題", "もう 10 問")}</button>
       </div>
@@ -6417,13 +6520,6 @@ function pastExam(){ const now = Date.now(); return EXAMS.filter(e => e.start &&
 /* Days to the test (0 on the day), or null while its date is not out */
 function daysLeft(){ const e = curExam(); return e.start ? Math.ceil((e.start - Date.now()) / 86400000) : null; }
 function examLabel(){ return L2(curExam().label); }
-function countHTML(){
-  const d = daysLeft(), prev = pastExam();
-  if (d === null) return `<div class="count today"><small>${prev ? tx(`${prev.short[0]} 已考完・下一次考試`, `${prev.short[1]} 終了・次の試験`) : tx("下一次考試", "次の試験")}</small><b>${tx("日期待公布", "日程未発表")}</b></div>`;
-  if (d > 0) return `<div class="count"><small>${tx("距離考試", "試験まで")}</small><b>${d}</b><span>${tx("日", "日")}</span></div>`;
-  if (d === 0) return `<div class="count today"><small>${tx("今天考試", "今日は試験日")}</small><b lang="ja">がんばって！</b></div>`;
-  return `<div class="count today"><small>${tx(`${curExam().short[0]} 考試已結束`, `${curExam().short[1]} の試験は終了`)}</small><b>${tx("成績請看 LTTC 公告", "結果は LTTC で確認")}</b></div>`;
-}
 /* 考前清單: only in the two weeks before a known test date; ticks start over for each session */
 function showChecks(){ const d = daysLeft(); return d !== null && d >= 0 && d <= 14; }
 function syncChecks(){
@@ -6447,10 +6543,9 @@ const CHECKS = [
 ];
 /* What to focus on, by days left before the exam */
 function phaseText(){
-  const d = daysLeft(), prev = pastExam();
+  const d = daysLeft();
   if (d === null){
-    const done = prev && Date.now() - prev.start.getTime() < 45 * 86400000 ? tx(`${prev.short[0]} 考完了，辛苦了！`, `${prev.short[1]} の試験、お疲れさまでした！`) : "";
-    return done + tx("下一次考試的日期還沒公布（往年在 7 月和 12 月）。這段時間打基礎：每天複習卡片、補弱點，每兩週做一次完整模考看進度。", "次の試験の日程はまだ発表されていません（例年7月と12月）。今は基礎固め：毎日カードを復習して弱点を補い、2週間に一回は本番形式の模試で進み具合を確認。");
+    return tx("這段時間打基礎：每天複習卡片、補弱點，每兩週做一次完整模考看進度。", "今は基礎固め：毎日カードを復習して弱点を補い、2週間に一回は本番形式の模試で進み具合を確認。");
   }
   if (d > 30) return tx(`離考試 ${d} 天，打基礎：每天背單字和文法，各題型輪流練，每兩週做一次完整模考看進度。`, `試験まで ${d} 日。基礎固め：毎日単語と文法を覚え、各形式をまんべんなく練習。2週間に一回は本番形式の模試を。`);
   if (d > 14) return tx(`離考試 ${d} 天，練熟題型：弱的題型多練，每週做一次完整模考。`, `試験まで ${d} 日。形式に慣れる時期：弱い形式を重点的に、週に一回は本番形式の模試を。`);
@@ -6462,95 +6557,129 @@ function phaseText(){
 /* Today's tasks: due cards, the weakest item type (or one not tried yet), listening, and a full mock near the exam */
 function todayTasks(){
   const out = [], d = daysLeft(), jn = t => `<span lang="ja">${TYPES[t].name}</span>`;
-  const p = reviewPlan(), nR = p.due.length + p.fresh.length;
-  out.push({key: "review", act: "review", off: !nR, done: isDone("review") || !nR, title: tx("今日複習", "今日の復習"),
-    desc: nR ? tx(`到期 ${p.due.length} 張・新卡 ${p.fresh.length} 張（單字、文法、生字本）`, `復習 ${p.due.length} 枚・新規 ${p.fresh.length} 枚（単語・文法・単語帳）`) : tx("今天的卡片都複習完了", "今日のカードは終わりました")});
+  const p = reviewPlan(), nR = p.due.length + p.fresh.length, go = tx("開始練習", "練習を始める");
+  out.push({key: "review", act: "review", off: !nR, done: isDone("review") || !nR, title: tx("今日複習", "今日の復習"), tag: nR ? tx(`${nR} 張`, `${nR} 枚`) : tx("沒有到期的", "なし"),
+    head: tx(`複習 ${nR} 張卡片`, `カードを ${nR} 枚復習`), why: tx(`單字、文法和生字本：到期 ${p.due.length} 張，新的 ${p.fresh.length} 張`, `単語・文法・単語帳：復習 ${p.due.length} 枚、新規 ${p.fresh.length} 枚`), btn: tx("開始複習", "復習を始める")});
   const w = weakTypes()[0];
-  if (w) out.push({key: "weak", act: "type", t: w.t, done: isDone("weak"), title: tx("補弱點：", "弱点：") + jn(w.t), desc: tx(`答對率 ${Math.round(w.acc * 100)}%，再練一組`, `正答率 ${Math.round(w.acc * 100)}%。もう一度練習`)});
-  else { const f = freshType(); if (f && f.seen < f.total) out.push({key: "weak", act: "type", t: f.t, done: isDone("weak"), title: tx("練新題型：", "新しい形式：") + jn(f.t), desc: tx(`做過 ${f.seen}/${f.total} 題`, `解答済み ${f.seen}/${f.total} 問`)}); }
-  if (tts.ok) out.push({key: "listen", act: "secmix", s: "chokai", done: isDone("listen"), title: tx("聽解 10 題", "聴解 10 問"), desc: tx("每天聽一點，耳朵才會習慣速度", "毎日少しずつ聞いて、耳を慣らす")});
+  if (w){ const acc = Math.round(w.acc * 100); out.push({key: "weak", act: "type", t: w.t, done: isDone("weak"), title: tx("補弱點：", "弱点：") + jn(w.t), tag: tx(`答對 ${acc}%`, `正答 ${acc}%`), head: tx("補弱點：", "弱点：") + jn(w.t), why: tx(`${L2(TYPES[w.t].d)}，目前答對 ${acc}%，再練一組`, `${L2(TYPES[w.t].d)}。正答率 ${acc}%、もう一度練習`), btn: go}); }
+  else { const f = freshType(); if (f && f.seen < f.total) out.push({key: "weak", act: "type", t: f.t, done: isDone("weak"), title: tx("練新題型：", "新しい形式：") + jn(f.t), tag: `${f.seen}/${f.total}`, head: tx("練新題型：", "新しい形式：") + jn(f.t), why: tx(`${L2(TYPES[f.t].d)}，做過 ${f.seen}/${f.total} 題`, `${L2(TYPES[f.t].d)}。解答済み ${f.seen}/${f.total} 問`), btn: go}); }
+  if (tts.ok) out.push({key: "listen", act: "secmix", s: "chokai", done: isDone("listen"), title: tx("聽解 10 題", "聴解 10 問"), tag: "", head: tx("聽解 10 題", "聴解 10 問"), why: tx("每天聽一點，耳朵才會習慣速度", "毎日少しずつ聞いて、耳を慣らす"), btn: go});
   const gap = d !== null && d <= 30 ? 3 : 14;
   const recent = (store.mocks[LV.key] || []).some(m => m.kind === "full" && Date.now() - m.at < gap * 86400000);
   const mins = LV.exam.reduce((s, e) => s + e[1], 0);
-  if ((d === null || d > 0) && (!recent || isDone("full"))) out.push({key: "full", act: "fullmock", done: isDone("full"), title: tx("完整模考", "本番形式の模試"), desc: tx(`照正式時間共 ${mins} 分鐘，交卷後估分數`, `本番と同じ計 ${mins} 分。提出後に得点を推定`)});
+  if ((d === null || d > 0) && (!recent || isDone("full"))) out.push({key: "full", act: "fullmock", done: isDone("full"), title: tx("完整模考", "本番形式の模試"), tag: tx(`${mins} 分鐘`, `${mins} 分`), head: tx("做一回完整模考", "本番形式の模試を一回"), why: tx(`照正式時間共 ${mins} 分鐘，交卷後估分數`, `本番と同じ計 ${mins} 分。提出後に得点を推定`), btn: tx("開始模考", "模試を始める")});
   return out;
 }
-function todayHTML(){
-  const lg = store.days[dayKey()] || {q:0, c:0}, done = lg.q + lg.c, goal = store.goal || 30, st = streak();
-  const tasks = todayTasks(), nDone = tasks.filter(k => k.done).length;
-  const items = tasks.map((k, i) => `<li class="${k.done ? "done" : ""}"><button type="button" data-act="${k.act}" data-task="${k.key}"${k.t ? ` data-t="${k.t}"` : ""}${k.s ? ` data-s="${k.s}"` : ""}${k.off ? " disabled" : ""}><span class="tk" aria-hidden="true">${k.done ? "✓" : i + 1}</span><span class="tx"><b>${k.title}</b><small>${k.desc}</small></span><span class="go" aria-hidden="true">›</span></button></li>`).join("");
-  return `<section class="sheet today">
-    <div class="sec-head">${tx("今日任務", "今日のメニュー")}<small>${tx(`完成 ${nDone}/${tasks.length}`, `完了 ${nDone}/${tasks.length}`)}</small></div>
-    <div class="goal">
-      <div class="goal-top"><span class="streak">${st ? tx(`<b>${st}</b> 天連續練習`, `<b>${st}</b> 日連続`) : tx("今天練一題，就開始累積連續天數", "今日の1問から連続記録スタート")}</span><span class="goal-n">${tx("今天", "今日")} <b>${done}</b>/${goal}<small>${tx(" 題＋卡", " 問＋枚")}</small></span></div>
-      <div class="bar" role="progressbar" aria-label="${tx("今日目標", "今日の目標")}" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(done, goal)}"><i style="width:${Math.min(100, Math.round(done / goal * 100))}%"></i></div>
-      <div class="goal-set"><span>${tx("每日目標", "1日の目標")}</span>${[10, 20, 30, 50].map(n => `<button type="button" class="chip" data-act="goal" data-n="${n}" aria-pressed="${goal === n}">${n}</button>`).join("")}</div>
-      <p class="phase">${phaseText()}</p>
-    </div>
-    <ol class="tasks">${items}</ol>
-  </section>`;
+/* Counter line at the top of the board: days to the test, or that the date is not out yet */
+function whenHTML(){
+  const d = daysLeft(), prev = pastExam();
+  if (d === null) return prev && Date.now() - prev.start.getTime() < 45 * 86400000 ? tx(`${prev.short[0]} 考完了，辛苦了！下一次考試日期還沒公布`, `${prev.short[1]} の試験、お疲れさまでした！次の日程は未発表です`) : tx("下一次考試日期還沒公布", "次の試験日はまだ発表されていません");
+  if (d > 0) return tx(`離考試還有 <b>${d}</b> 天`, `試験まであと <b>${d}</b> 日`);
+  if (d === 0) return tx("今天考試，加油！", "今日は試験日。がんばって！");
+  return tx(`${curExam().short[0]} 的考試結束了`, `${curExam().short[1]} の試験は終わりました`);
 }
-/* The last few mock results for this level */
+/* The board's left side: one step to take now, the rest of today's tasks, and the daily goal */
+function heroHTML(isNew){
+  const lg = store.days[dayKey()] || {q:0, c:0}, did = lg.q + lg.c, goal = store.goal || 30, st = streak();
+  const tasks = todayTasks(), open = tasks.filter(k => !k.done && !k.off);
+  const attrs = k => `data-act="${k.act}"${k.key ? ` data-task="${k.key}"` : ""}${k.t ? ` data-t="${k.t}"` : ""}${k.s ? ` data-s="${k.s}"` : ""}`;
+  const mini = {act: "mock", btn: tx("開始迷你模考", "ミニ模試を始める")};
+  const now = isNew ? {...mini, head: tx("先做一回迷你模考", "まずはミニ模試を一回"), why: tx(`約 ${LV.mockN} 題，做完就知道該先補哪一科。每題都有中文解析，不會的單字點一下就看得到意思。`, `約 ${LV.mockN} 問。どの科目から補強すればいいか分かります。全問に中国語の解説つきで、知らない単語はタップで調べられます。`)}
+    : open[0] || {...mini, head: tx("今天的任務都完成了", "今日のメニューは完了です"), why: tx("還想練的話，做一回迷你模考，或挑一科練 10 題。", "まだ続けるなら、ミニ模試か好きな科目の 10 問をどうぞ。")};
+  const rest = tasks.filter(k => k !== now);
+  return `<section class="hero">
+      <p class="when">${whenHTML()}</p>
+      <h2>${now.head}</h2><p class="why">${now.why}</p>
+      <button class="btn" ${attrs(now)}>${now.btn}</button>
+      ${rest.length ? `<ul class="next" aria-label="${tx("今天的其他任務", "今日のほかのメニュー")}">${rest.map(k => `<li class="${k.done ? "done" : ""}"><button type="button" ${attrs(k)}${k.off ? " disabled" : ""}><span class="tk" aria-hidden="true">${k.done ? "✓" : ""}</span><span class="nm">${k.title}${k.done ? `<span class="vh">${tx("（完成）", "（完了）")}</span>` : ""}</span><span class="tag">${k.tag}</span><span class="go" aria-hidden="true">›</span></button></li>`).join("")}</ul>` : ""}
+      <div class="goal"><span>${tx("今天", "今日")} <b>${did}</b>/${goal}${tx("（題＋卡）", "（問＋枚）")}</span><div class="bar" role="progressbar" aria-label="${tx("今日目標", "今日の目標")}" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(did, goal)}"><i style="width:${Math.min(100, Math.round(did / goal * 100))}%"></i></div><span>${st ? tx(`連續 <b>${st}</b> 天`, `<b>${st}</b> 日連続`) : tx("今天開始累積", "今日からスタート")}</span></div>
+    </section>`;
+}
+/* A section as a vertical index tab; the tint rises with the share of its questions done */
+const SEC_KANA = {goi: "ごい", bunpo: "ぶんぽう", dokkai: "どっかい", chokai: "ちょうかい"};
+function spineHTML(s, tag){
+  const S = SECS[s], st = typeStats(SEC_TYPES[s]), p = st.total ? Math.round(st.seen / st.total * 100) : 0;
+  const label = tx(`${S.d[0]}練習，做過 ${st.seen}/${st.total} 題${st.acc != null ? `，答對率 ${st.acc}%` : ""}`, `${S.d[1]}の練習、解答済み ${st.seen}/${st.total} 問${st.acc != null ? `、正答率 ${st.acc}%` : ""}`);
+  return `<${tag} class="spine" ${tag === "button" ? `data-act="sec" data-s="${s}" aria-label="${label}"` : 'aria-hidden="true"'} style="--p:${p}%"><span class="sp-name" lang="ja"><ruby>${S.short}<rt>${SEC_KANA[s]}</rt></ruby></span><span class="sp-num"><b>${st.seen}<small>/${st.total}</small></b>${st.acc != null ? tx(`答對 ${st.acc}%`, `正答 ${st.acc}%`) : tx("還沒練", "未解答")}</span></${tag}>`;
+}
+/* The last six mocks. Full mocks are drawn as estimated scores against the pass mark; without any, mini mocks as the share right. */
 function historyHTML(){
-  const ms = (store.mocks[LV.key] || []).slice(-6);
+  const all = store.mocks[LV.key] || [], full = all.filter(m => m.kind === "full" && m.est != null).slice(-6), ms = full.length ? full : all.slice(-6);
   if (!ms.length) return "";
+  const max = full.length ? 180 : 100, val = m => full.length ? m.est : m.pct, pass = Math.round(LV.pass.total / 180 * 1000) / 10;
   const md = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`; };
-  return `<section class="sheet"><div class="sec-head">${tx("模考紀錄", "模試の記録")}<small>${tx(`最近 ${ms.length} 次・正確率`, `直近 ${ms.length} 回・正答率`)}</small></div>
-    <div class="hist">${ms.map(m => `<div class="hb"><div class="col" aria-hidden="true"><i style="height:${Math.max(4, m.pct)}%"></i></div><b>${m.pct}%</b><small>${md(m.at)}・${m.kind === "full" ? tx("完整", "本番") : tx("迷你", "ミニ")}</small>${m.est != null ? `<em class="${m.pass ? "ok" : "ng"}">${tx("估", "推定")} ${m.est}</em>` : ""}</div>`).join("")}</div></section>`;
+  const word = m => full.length ? tx(`估 ${m.est} 分，正確率 ${m.pct}%`, `推定 ${m.est} 点、正答率 ${m.pct}%`) : tx(`正確率 ${m.pct}%`, `正答率 ${m.pct}%`);
+  return `<div class="rec"><h3>${full.length ? tx("完整模考的粗估分數", "本番形式の推定点") : tx("模考正確率", "模試の正答率")}<small>${full.length ? tx("滿分 180", "180 点満点") : tx(`最近 ${ms.length} 次`, `直近 ${ms.length} 回`)}</small></h3>
+    <ol class="plot${full.length ? " pass" : ""}">${full.length ? `<li class="ln" style="--at:${pass}%"><span>${tx("合格", "合格")} ${LV.pass.total}</span></li>` : ""}${ms.map(m => `<li title="${md(m.at)} ${word(m)}"><i style="--v:${Math.max(3, Math.round(val(m) / max * 100))}%"><b aria-hidden="true">${val(m)}</b></i><span class="vh">${word(m)}</span><span class="dt">${md(m.at)}</span></li>`).join("")}</ol><div class="axis"></div></div>`;
 }
 /* Add to home screen: the browser's install prompt where there is one, otherwise how to do it by hand */
 const standalone = () => !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true);
 function installHTML(){
   if (standalone()) return "";
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const how = installEvt ? `<p><button class="btn sm" data-act="install">${tx("安裝到這台裝置", "この端末にインストール")}</button></p>`
-    : ios ? `<p>${tx("iPhone、iPad：用 Safari 打開這頁，按「分享」→「加入主畫面」。", "iPhone・iPad：Safari でこのページを開き、「共有」→「ホーム画面に追加」。")}</p>`
-    : `<p>${tx("Android：Chrome 選單 →「加到主畫面」或「安裝應用程式」。電腦版 Chrome、Edge：網址列右邊的安裝圖示。", "Android：Chrome のメニュー →「ホーム画面に追加」または「アプリをインストール」。パソコンの Chrome・Edge：アドレスバー右のインストールアイコン。")}</p>`;
-  return `<section class="sheet" id="install"><div class="sec-head">${tx("加到主畫面", "ホーム画面に追加")}<small>${tx("沒網路也能練", "オフライン対応")}</small></div><div class="pad" style="font-size:14px"><p>${tx("像 App 一樣從主畫面打開。開過的級數在沒有網路時也能練習；聽解要裝置本身有日文語音。", "アプリのようにホーム画面から開けます。一度開いたレベルはオフラインでも練習できます（聴解は端末の日本語音声が必要）。")}</p>${how}</div></section>`;
+  const how = installEvt ? `<button class="btn sm" data-act="install">${tx("安裝到這台裝置", "この端末にインストール")}</button>`
+    : `<p>${ios ? tx("用 Safari 打開這頁，按「分享」，再選「加入主畫面」。", "Safari でこのページを開き、「共有」から「ホーム画面に追加」を選びます。")
+      : tx("Android：Chrome 選單裡的「加到主畫面」或「安裝應用程式」。電腦版 Chrome、Edge：網址列右邊的安裝圖示。", "Android：Chrome のメニューの「ホーム画面に追加」または「アプリをインストール」。パソコンの Chrome・Edge：アドレスバー右のインストールアイコン。")}</p>`;
+  return `<div class="opt-row col" id="install"><div><strong>${tx("加到主畫面，沒網路也能練", "ホーム画面に追加（オフライン対応）")}</strong><p>${tx("開過的級數沒有網路也能練習；聽解要裝置本身有日文語音。", "一度開いたレベルはオフラインでも練習できます（聴解は端末の日本語音声が必要）。")}</p></div>${how}</div>`;
 }
+/* Folded panels keep their state when the home page is drawn again; on wide screens they start open */
+const foldOpen = {};
+function foldHTML(id, title, inner){
+  const open = id in foldOpen ? foldOpen[id] : !!(window.matchMedia && matchMedia("(min-width:1024px)").matches);
+  return `<details class="sheet fold" data-fold="${id}"${open ? " open" : ""}><summary>${title}</summary>${inner}</details>`;
+}
+$app.addEventListener("toggle", e => { const id = e.target.dataset && e.target.dataset.fold; if (id && e.target.isConnected) foldOpen[id] = e.target.open; }, true);
+let boardShown = false;
 function renderHome(){
   view = "home"; $app.dataset.view = view; resetLook(); quiz = null;
   syncChecks();
   let nAns = 0, nOk = 0;
   ALL_IDS.forEach(id => { const st = store.stats[id]; if (st){ nAns += st.r + st.w; nOk += st.r; } });
-  const acc = nAns ? Math.round(nOk / nAns * 100) + "%" : "—", best = store[bestKey()];
-  const lastFull = (store.mocks[LV.key] || []).filter(m => m.kind === "full").slice(-1)[0], fullMins = LV.exam.reduce((s, e) => s + e[1], 0);
-  const deco = ["日","本","語","Ｎ", LV.full.slice(1)].map((c,i) => `<i class="${i === 4 && !reduceMotion ? "on" : ""}" ${i === 4 && reduceMotion ? 'style="background:var(--lead);color:var(--lead-ink);border-color:var(--lead)"' : ""} lang="ja">${c}</i>`).join("");
-  const secRow = (s) => { const S = SECS[s], st = typeStats(SEC_TYPES[s]); return `<button class="mode" data-act="sec" data-s="${s}"><span class="tag" lang="ja">${S.short}<small>${S.mins} ${tx("分", "分")}</small></span><span><b>${tx(`${S.d[0]}練習`, `${S.d[1]}の練習`)}</b><span class="desc">${esc(L2(S.desc))}・${tx("做過", "解答済み")} ${st.seen}/${st.total}</span></span><span class="go">${tx("選題型 ›", "形式を選ぶ ›")}</span></button>`; };
+  const mocks = store.mocks[LV.key] || [], best = store[bestKey()], lastFull = mocks.filter(m => m.kind === "full").slice(-1)[0], fullMins = LV.exam.reduce((s, e) => s + e[1], 0);
   const nWrong = store.wrong.filter(id => ITEMS[id]).length, nVocab = VOCAB.length, nKnown = VOCAB.filter(v => store.known[v.k]).length, nMy = Object.keys(store.mywords).filter(k => JEK[k]).length;
+  const mock = (act, name, desc, extra) => `<button class="mock" data-act="${act}"><b>${name}</b><span class="ds">${desc}${extra ? `<br>${extra}` : ""}</span><span class="btn sm">${tx("開始", "スタート")}</span></button>`;
+  const tool = (act, name, n, unit, desc, off) => `<button class="tool" data-act="${act}"${off ? " disabled" : ""}><b>${name}</b><em>${n}<span class="vh">${unit}</span></em><span>${desc}</span></button>`;
+  const rise = boardShown || reduceMotion ? "" : " rise"; boardShown = true;
+  const ex = curExam();
   $app.innerHTML = `${prefsHTML()}
-  <div class="home-main">
-    <header class="sheet mast">
-      <div class="mast-band"><span lang="ja">日本語能力試験 ${LV.full}</span><span>${esc(L2(curExam().band))}</span></div>
-      <div class="mast-body"><div><div class="deco" aria-hidden="true">${deco}</div><h1>${tx(`日檢 ${LV.label} 考前衝刺`, `JLPT ${LV.label} 直前対策`)}</h1><p>${tx("自編練習題，每題附中文翻譯和解析。", "オリジナル練習問題。全問に中国語訳と解説つき。")}</p></div>${countHTML()}</div>
-      <div class="stats"><div class="stat"><span>${tx("已作答", "解答数")}</span><b>${nAns}</b></div><div class="stat"><span>${tx("正確率", "正答率")}</span><b>${acc}</b></div><div class="stat"><span>${tx("錯題本", "間違い")}</span><b>${nWrong}</b></div></div>
-    </header>
-    ${todayHTML()}
-    <section class="sheet"><div class="sec-head">${tx("練習模式", "練習メニュー")}<small>${tx(`共 ${ALL_IDS.length} 題`, `全 ${ALL_IDS.length} 問`)}</small></div><div class="modes">
-      <button class="mode primary" data-act="mock"><span class="tag" lang="ja">模擬<small>${tx(`約 ${LV.mockN} 題`, `約 ${LV.mockN} 問`)}</small></span><span><b>${tx("迷你模考", "ミニ模試")}</b><span class="desc">${tx(`照正式順序：語彙 → 文法 → 讀解${tts.ok ? " → 聽解" : ""}，交卷後才看解析`, `本番と同じ順番：語彙 → 文法 → 読解${tts.ok ? " → 聴解" : ""}。解説は提出後に表示`)}${best ? `・${tx("最佳", "ベスト")} ${best.pct}%` : ""}</span></span><span class="go">${tx("開始 ›", "スタート ›")}</span></button>
-      <button class="mode primary" data-act="fullmock"><span class="tag" lang="ja">本番<small>${fullMins} ${tx("分", "分")}</small></span><span><b>${tx("完整模考", "本番形式の模試")}</b><span class="desc">${tx(`照正式節次和時間倒數計時，交卷後估算各科分數${tts.ok ? "" : "（這台裝置沒有語音，聽解會略過）"}`, `本番と同じ科目・時間でカウントダウン。提出後に得点区分ごとの点数を推定${tts.ok ? "" : "（音声がないため聴解はスキップ）"}`)}${lastFull ? `・${tx("上次", "前回")} ${lastFull.pct}%` : ""}</span></span><span class="go">${tx("開始 ›", "スタート ›")}</span></button>
-      ${secRow("goi")}${secRow("bunpo")}${secRow("dokkai")}${secRow("chokai")}
-      <button class="mode" data-act="cards"><span class="tag" lang="ja">単語<small>${tx(`${nVocab} 個`, `${nVocab} 語`)}</small></span><span><b>${tx("單字卡", "単語カード")}</b><span class="desc">${tx(`${LV.label} 常考單字，看漢字想讀音和意思・記住 ${nKnown}`, `${LV.label} 頻出単語。漢字から読みと意味を思い出す・覚えた ${nKnown}`)}</span></span><span class="go">${tx("翻卡 ›", "めくる ›")}</span></button>
-      <button class="mode" data-act="mywords" ${nMy ? "" : "disabled"}><span class="tag" lang="ja">${tx("生字", "単語帳")}<small>${tx(`${nMy} 個`, `${nMy} 語`)}</small></span><span><b>${tx("生字本", "単語帳")}</b><span class="desc">${nMy ? tx("點字時收進來的單字，用卡片複習，記住了就移出", "保存した単語をカードで復習。覚えたら外れます") : tx("練習時點不會的日文單字，按「加入生字本」收進來", "練習中に単語をタップして「単語帳に追加」で保存")}</span></span><span class="go">${tx("複習 ›", "復習 ›")}</span></button>
-      <button class="mode" data-act="grammar"><span class="tag" lang="ja">${tx("速査", "一覧")}<small>${tx(`${GRAMMAR.length} 條`, `${GRAMMAR.length} 項目`)}</small></span><span><b>${tx("文法速查", "文法一覧")}</b><span class="desc">${tx("意思、接續、例句和易錯提醒，可搜尋", "意味・接続・例文・注意点。検索できます")}</span></span><span class="go">${tx("查看 ›", "見る ›")}</span></button>
-      <button class="mode" data-act="wrong" ${nWrong ? "" : "disabled"}><span class="tag" lang="ja">${tx("錯題", "復習")}<small>${tx(`${nWrong} 題`, `${nWrong} 問`)}</small></span><span><b>${tx("錯題本", "間違えた問題")}</b><span class="desc">${nWrong ? tx("答對一次就會從錯題本拿掉", "一度正解するとリストから消えます") : tx("目前沒有錯題", "今は間違えた問題はありません")}</span></span><span class="go">${tx("重練 ›", "復習 ›")}</span></button>
-      <button class="mode" data-act="info"><span class="tag" lang="ja">試験<small>${esc(L2(curExam().short))}</small></span><span><b>${tx("考試資訊", "試験情報")}</b><span class="desc">${tx("科目時間、題型、合格標準、台灣考區公告", "試験時間・問題形式・合格基準・台湾会場のお知らせ")}</span></span><span class="go">${tx("查看 ›", "見る ›")}</span></button>
-    </div></section>
-    <section class="sheet">
-      <div class="opt-row"><div><strong>${tx("題目顯示假名", "問題にふりがなを表示")}</strong><p>${tx("在漢字上面標讀音。正式考試不會標，熟了就關掉。", "漢字の上に読みを表示します。本番の試験にはないので、慣れたらオフに。")}</p></div><label class="switch"><input type="checkbox" data-act="furi-sw" ${store.furi ? "checked" : ""}><span class="track"></span></label></div>
-    </section>
+  <div class="board${rise}">
+    ${heroHTML(!nAns && !mocks.length)}
+    ${["goi", "bunpo", "dokkai", "chokai"].map(s => spineHTML(s, "button")).join("")}
   </div>
-  <div class="home-side">
-    ${historyHTML()}
-    ${showChecks() ? `<section class="sheet"><div class="sec-head">${tx("考前清單", "持ち物・準備チェック")}<small>${tx("點一下打勾", "タップでチェック")}</small></div><ul class="check">
-      ${CHECKS.map(([k,z,j]) => { let [t,s] = lang === "ja" ? j : z; if (k === "ticket") s = L2(curExam().ticket || TICKET_DEFAULT); return `<li><label><input type="checkbox" data-act="check" data-k="${k}" ${store.checks[k] ? "checked" : ""}><span>${esc(t)}<small>${esc(s)}</small></span></label></li>`; }).join("")}
-    </ul></section>` : ""}
-    <section class="sheet"><div class="sec-head">${tx("考場策略", "試験のコツ")}</div><ol class="tips">${tipsOf().map(t => `<li>${lang === "ja" ? L2(t) : L2(t).replace(/「([^」]+)」/g, '<span lang="ja">「$1」</span>')}</li>`).join("")}</ol></section>
-    ${installHTML()}
-    <section class="sheet" id="records"><div class="sec-head">${tx("練習紀錄", "学習の記録")}<small>${tx("備份、換裝置", "バックアップ・移行")}</small></div><div class="pad" style="font-size:14px">
-      <p>${tx("紀錄只存在這個瀏覽器，不會上傳。清除瀏覽資料、換手機或網站換網址，紀錄都會不見，可以先匯出成檔案，再到新的地方匯入。匯入會和那裡的紀錄合併，不會蓋掉。", "記録はこのブラウザだけに保存され、送信されません。閲覧データの削除、機種変更、サイトのアドレス変更で消えるため、ファイルに書き出して新しい場所で読み込んでください。読み込んだ記録は、そこにある記録と合わせます。")}</p>
-      <div class="rec-btns"><button type="button" class="btn-ghost" data-act="export">${tx("匯出紀錄", "書き出す")}</button><label class="btn-ghost filebtn"><input type="file" data-act="import" accept="application/json,.json,text/plain">${tx("匯入紀錄", "読み込む")}</label><button type="button" class="btn-ghost" data-act="reset">${tx("清除練習紀錄", "記録をリセット")}</button></div>
-      <p id="rec-msg" role="status"></p></div></section>
+  <section>
+    <h2 class="h2">${tx("模擬考", "模擬試験")}${nAns ? `<small>${tx(`已作答 ${nAns} 題次，答對 ${Math.round(nOk / nAns * 100)}%`, `解答 ${nAns} 回、正答率 ${Math.round(nOk / nAns * 100)}%`)}</small>` : ""}</h2>
+    <div class="mocks">
+      ${mock("mock", tx("迷你模考", "ミニ模試"), tx(`約 ${LV.mockN} 題，${tts.ok ? "四科都有" : "語彙、文法、讀解"}，交卷後看解析`, `約 ${LV.mockN} 問。${tts.ok ? "全科目から" : "語彙・文法・読解から"}出題し、提出後に解説`), best ? tx(`最佳 ${best.pct}%`, `ベスト ${best.pct}%`) : "")}
+      ${mock("fullmock", tx("完整模考", "本番形式の模試"), tx(`照正式節次倒數 ${fullMins} 分鐘，交卷後估分${tts.ok ? "" : "（沒有日文語音，會略過聽解）"}`, `本番と同じ科目・時間で計 ${fullMins} 分。提出後に得点を推定${tts.ok ? "" : "（音声がないため聴解はスキップ）"}`), lastFull ? tx(`上次答對 ${lastFull.pct}%`, `前回の正答率 ${lastFull.pct}%`) : "")}
+      ${historyHTML()}
+    </div>
+  </section>
+  <section>
+    <h2 class="h2">${tx("複習和查詢", "復習と一覧")}</h2>
+    <div class="tools">
+      ${tool("wrong", tx("錯題本", "間違えた問題"), nWrong, tx("題", "問"), nWrong ? tx("答對一次就移出", "一度正解すると外れます") : tx("做錯的題目會收在這裡", "間違えた問題がここに入ります"), !nWrong)}
+      ${tool("mywords", tx("生字本", "単語帳"), nMy, tx("個", "語"), nMy ? tx("點字收進來的單字", "タップして保存した単語") : tx("練習時點單字就能收進來", "練習中に単語をタップして保存"), !nMy)}
+      ${tool("cards", tx("單字卡", "単語カード"), nVocab, tx("個", "語"), nKnown ? tx(`已記住 ${nKnown} 個`, `覚えた単語 ${nKnown} 語`) : tx(`${LV.label} 常考單字`, `${LV.label} 頻出単語`))}
+      ${tool("grammar", tx("文法速查", "文法一覧"), GRAMMAR.length, tx("條", "項目"), tx("接續、例句、易錯提醒", "接続・例文・注意点"))}
+    </div>
+  </section>
+  <div class="more">
+    <div>
+      ${showChecks() ? `<section class="sheet"><h2 class="sec-head">${tx("考前清單", "持ち物・準備チェック")}</h2><ul class="check">
+        ${CHECKS.map(([k,z,j]) => { let [t,s] = lang === "ja" ? j : z; if (k === "ticket") s = L2(ex.ticket || TICKET_DEFAULT); return `<li><label><input type="checkbox" data-act="check" data-k="${k}" ${store.checks[k] ? "checked" : ""}><span>${esc(t)}<small>${esc(s)}</small></span></label></li>`; }).join("")}
+      </ul></section>` : ""}
+      <section class="sheet exam-box"><h2 class="sec-head">${tx("考試", "試験")}</h2><div class="pad"><p class="day">${examLabel()}</p><p>${phaseText()}</p><button class="btn-ghost" data-act="info">${tx("考試資訊", "試験情報")}</button></div></section>
+      ${foldHTML("tips", tx("考場策略", "試験のコツ"), `<ul class="tips">${tipsOf().map(t => `<li>${lang === "ja" ? L2(t) : L2(t).replace(/「([^」]+)」/g, '<span lang="ja">「$1」</span>')}</li>`).join("")}</ul>`)}
+    </div>
+    <div>
+      ${foldHTML("set", tx("設定和備份", "設定とバックアップ"), `
+        <div class="opt-row"><div><strong>${tx("題目顯示假名", "問題にふりがなを表示")}</strong><p>${tx("正式考試不會標讀音，熟了就關掉。", "本番の試験にはないので、慣れたらオフに。")}</p></div><label class="switch"><input type="checkbox" data-act="furi-sw" aria-label="${tx("題目顯示假名", "問題にふりがなを表示")}" ${store.furi ? "checked" : ""}><span class="track"></span></label></div>
+        <div class="opt-row col"><div><strong>${tx("每日目標", "1日の目標")}</strong><p>${tx("題目和卡片合計", "問題とカードの合計")}</p></div><div class="goal-set">${[10, 20, 30, 50].map(n => `<button type="button" class="chip" data-act="goal" data-n="${n}" aria-pressed="${(store.goal || 30) === n}">${n}</button>`).join("")}</div></div>
+        ${installHTML()}
+        <div class="opt-row col" id="records"><div><strong>${tx("練習紀錄", "学習の記録")}</strong><p>${tx("紀錄只存在這個瀏覽器，不會上傳。清除瀏覽資料、換手機或網站換網址前，先匯出成檔案，再到新的地方匯入。匯入會合併，不會蓋掉原本的紀錄。", "記録はこのブラウザだけに保存され、送信されません。閲覧データの削除、機種変更、サイトのアドレス変更の前にファイルに書き出し、新しい場所で読み込んでください。元の記録と合わせるので、上書きされません。")}</p></div>
+          <div class="rec-btns"><button type="button" class="btn-ghost" data-act="export">${tx("匯出紀錄", "書き出す")}</button><label class="btn-ghost filebtn"><input type="file" data-act="import" accept="application/json,.json,text/plain">${tx("匯入紀錄", "読み込む")}</label><button type="button" class="btn-ghost" data-act="reset">${tx("清除練習紀錄", "記録をリセット")}</button></div>
+          <p id="rec-msg" role="status"></p></div>`)}
+    </div>
   </div>`;
 }
 /* ---------------- Render: section picker ---------------- */
@@ -6558,14 +6687,19 @@ function renderSec(s){
   view = "sec"; curSec = s; $app.dataset.view = view; resetLook();
   const S = SECS[s];
   const row = t => { const T = TYPES[t], x = typeStats([t]); const pct = x.total ? Math.round(x.seen / x.total * 100) : 0;
-    return `<div class="trow"><div><b lang="ja"><small>${T.no}</small>${T.name}</b><span>${esc(L2(T.d))}・${tx(`${x.total} 題・做過 ${x.seen}`, `${x.total} 問・解答済み ${x.seen}`)}${x.acc != null ? `・${tx("答對率", "正答率")} ${x.acc}%` : ""}</span><div class="meter"><i style="width:${pct}%"></i></div><details class="guide"><summary>${tx("題型攻略", "この形式の攻略")}</summary>${guideHTML(t)}</details></div><button class="btn sm" data-act="type" data-t="${t}">${tx("練習", "練習")}</button></div>`; };
+    return `<div class="trow"><div class="tt"><b lang="ja"><small>${T.no}</small>${T.name}</b><span>${esc(L2(T.d))}</span></div>
+      <div class="st">${x.acc != null ? `<span class="vh">${tx("答對率", "正答率")}</span><b>${x.acc}%</b>` : ""}<span class="vh">${tx("做過", "解答済み")}</span>${x.seen}/${x.total}<span class="meter" aria-hidden="true"><i style="width:${pct}%"></i></span></div>
+      <button class="btn alt sm" data-act="type" data-t="${t}" aria-label="${tx("練習", "練習")} ${T.name}">${tx("練習", "練習")}</button><details class="guide"><summary>${tx("題型攻略", "この形式の攻略")}</summary>${guideHTML(t)}</details></div>`; };
   $app.innerHTML = `${prefsHTML()}
-    <div class="qtop">${back()}<div class="qtitle" lang="ja">${S.name}</div></div>
-    <section class="sheet"><div class="sec-head"><span lang="ja">${S.name}</span><small>${tx("正式考試", "本番")} ${L2(S.time)}</small></div>
+    <div class="sec-page">${spineHTML(s, "div")}
+    <div class="sec-main">
+    <div class="qtop"><h1 class="qtitle" lang="ja">${S.name}</h1><span class="off">${tx("正式考試：", "本番：")}${L2(S.time)}</span></div>
+    <section class="sheet">
+      <div class="trow mix"><div class="tt"><b>${tx("混合練 10 題", "ミックス 10 問")}</b><span>${tx("這一科隨機出題，沒做過的優先", "この科目からランダムに出題（未解答を優先）")}</span></div><span></span><button class="btn sm" data-act="secmix" data-s="${s}">${tx("開始", "スタート")}</button></div>
       ${SEC_TYPES[s].map(row).join("")}
-      <div class="trow"><div><b>${tx("全部混合", "ミックス")}</b><span>${tx("從這一科隨機出 10 題，沒做過的優先", "この科目からランダムに出題（未解答を優先）")}</span></div><button class="btn sm" data-act="secmix" data-s="${s}">${tx("開始", "スタート")}</button></div>
     </section>
-    ${s === "chokai" ? `<section class="sheet"><div class="pad" style="font-size:14px;color:var(--muted)"><p>${tx(`聽解用瀏覽器內建的日文語音念題目${hasJa() ? "" : "（這台裝置目前沒偵測到日文語音）"}。手機要先關掉靜音模式；沒有日文語音時可以按「顯示原文」用讀的練習。`, `聴解はブラウザの日本語音声で読み上げます${hasJa() ? "" : "（この端末では日本語音声が見つかりません）"}。スマホはマナーモードを解除してください。日本語音声がない場合は「スクリプトを表示」で読んで練習できます。`)}</p><p>${tx("作答後的原文每一句前面都有播放鈕，可以一句一句重聽、跟著念。", "解答後のスクリプトは、各文の再生ボタンで一文ずつ聞き直せます。シャドーイングにも使えます。")}</p>${SEC_TYPES.chokai.includes("hatsuwa") ? `<p>${tx("正式考試的「發話表現」會看圖，這裡改用文字描述情境。", "本番の「発話表現」はイラストを見ますが、ここでは場面を文章で説明しています。")}</p>` : ""}${SEC_TYPES.chokai.includes("gaiyo") ? `<p>${tx("「概要理解」和正式考試一樣，問題和選項只用聽的；聽不清楚可以按「顯示原文」。", "「概要理解」は本番と同じく、質問と選択肢は音声だけです。聞き取れないときは「スクリプトを表示」を使ってください。")}</p>` : ""}${SEC_TYPES.chokai.includes("togoc") ? `<p>${tx("「統合理解」比較長。正式考試的 1、2 番連問題和選項都只用聽的；3 番先聽一段說明和兩個人的討論，再看印出來的選項回答兩個問題，這裡把兩個問題拆成連續的兩題。", "「統合理解」は長めの問題です。本番の1番・2番は質問も選択肢も音声だけ、3番は説明と二人の会話を聞いたあと、書かれた選択肢を見て二つの質問に答えます。ここでは二つの質問を続けて2問として出題します。")}</p>` : ""}</div></section>` : ""}`;
+    ${s === "chokai" ? `<section class="sheet"><div class="pad note"><p>${tx(`聽解用瀏覽器內建的日文語音念題目${hasJa() ? "" : "（這台裝置目前沒偵測到日文語音）"}。手機要先關掉靜音模式；沒有日文語音時可以按「顯示原文」用讀的練習。`, `聴解はブラウザの日本語音声で読み上げます${hasJa() ? "" : "（この端末では日本語音声が見つかりません）"}。スマホはマナーモードを解除してください。日本語音声がない場合は「スクリプトを表示」で読んで練習できます。`)}</p><p>${tx("作答後的原文每一句前面都有播放鈕，可以一句一句重聽、跟著念。", "解答後のスクリプトは、各文の再生ボタンで一文ずつ聞き直せます。シャドーイングにも使えます。")}</p>${SEC_TYPES.chokai.includes("hatsuwa") ? `<p>${tx("正式考試的「發話表現」會看圖，這裡改用文字描述情境。", "本番の「発話表現」はイラストを見ますが、ここでは場面を文章で説明しています。")}</p>` : ""}${SEC_TYPES.chokai.includes("gaiyo") ? `<p>${tx("「概要理解」和正式考試一樣，問題和選項只用聽的；聽不清楚可以按「顯示原文」。", "「概要理解」は本番と同じく、質問と選択肢は音声だけです。聞き取れないときは「スクリプトを表示」を使ってください。")}</p>` : ""}${SEC_TYPES.chokai.includes("togoc") ? `<p>${tx("「統合理解」比較長。正式考試的 1、2 番連問題和選項都只用聽的；3 番先聽一段說明和兩個人的討論，再看印出來的選項回答兩個問題，這裡把兩個問題拆成連續的兩題。", "「統合理解」は長めの問題です。本番の1番・2番は質問も選択肢も音声だけ、3番は説明と二人の会話を聞いたあと、書かれた選択肢を見て二つの質問に答えます。ここでは二つの質問を続けて2問として出題します。")}</p>` : ""}</div></section>` : ""}
+    </div></div>`;
 }
 /* ---------------- Render: flashcards ---------------- */
 const VCATS = ["全部","還不熟","動詞","い形容詞","な形容詞","名詞","副詞・其他","外來語"];
@@ -6583,7 +6717,7 @@ function renderCards(){
   const plainDeck = !deck.mine && !deck.review;
   const chips = plainDeck ? VCATS.map(c => `<button class="chip" data-act="vcat" data-c="${c}" aria-pressed="${deck.cat === c}">${esc(tx(c, VCAT_JA[c]))}<small>${vocabIn(c).length}</small></button>`).join("") : "";
   const title = deck.review ? tx("今日複習", "今日の復習") : deck.mine ? tx("生字本", "単語帳") : tx("單字卡", "単語カード");
-  const top = `${prefsHTML()}<div class="qtop">${back()}<div class="qtitle">${title}</div><div class="qcount">${Math.min(deck.i+1, deck.cards.length)}/${deck.cards.length}</div></div>${chips ? `<div class="chips">${chips}</div>` : ""}`;
+  const top = `${prefsHTML()}<div class="qtop"><h1 class="qtitle">${title}</h1><div class="qcount">${Math.min(deck.i+1, deck.cards.length)}/${deck.cards.length}</div></div>${chips ? `<div class="chips">${chips}</div>` : ""}`;
   if (deck.review && deck.i >= deck.cards.length){
     markDone("review"); pruneDays(); save();
     const p = reviewPlan(), left = p.due.length + p.fresh.length;
@@ -6604,7 +6738,7 @@ function renderCards(){
   const pct = Math.round(deck.i / deck.cards.length * 100);
   const tag = deck.review ? `<span class="ftag">${v.rq ? tx("再一次", "もう一度") : store.srs[v.sk] ? tx("複習", "復習") : tx("新卡", "新規")}</span>` : "";
   const front = isG ? `<div class="fpos">${tx("文法", "文法")}・${gcat(v.cat)}</div><div class="fword gword" lang="ja">${esc(v.g)}</div>`
-    : `<div class="fpos" lang="ja">${v.kind === "m" ? esc(v.pos) : esc(lang === "ja" ? (POS_JA[v.pos] || v.pos) : v.pos)}${v.kind === "v" && store.known[v.k] ? tx("・已記住", "・覚えた") : ""}</div><div class="fword" lang="ja">${esc(v.k)}</div>`;
+    : `<div class="fpos" lang="ja">${v.kind === "m" ? esc(v.pos) : esc(lang === "ja" ? (POS_JA[v.pos] || v.pos) : v.pos)}${v.kind === "v" && store.known[v.k] ? tx("・已記住", "・覚えた") : ""}</div><div class="fword boxed" lang="ja" style="--n:${Math.min([...v.k].length, 8)}">${[...v.k].map(c => `<i>${esc(c)}</i>`).join("")}</div>`;
   const backFace = !deck.flipped ? `<div class="hint">${isG ? tx("先想意思和接續，點卡片翻面", "意味と接続を考えてから、タップでめくる") : tx("先想讀音和意思，點卡片翻面", "読みと意味を考えてから、タップでめくる")}</div>`
     : isG ? `<div class="fzh"${ZH}>${esc(v.zh)}</div><div class="fconn"><span>${tx("接續", "接続")}</span><span lang="ja">${esc(v.conn)}</span></div><div class="fex"><span lang="ja">${jpHTML(v.ex)}</span><small${ZH}>${esc(v.exzh)}</small></div>${v.tip ? `<div class="ftip"${ZH}>${noteHTML(v.tip)}</div>` : ""}`
     : `${v.r !== v.k ? `<div class="fread" lang="ja">${esc(v.r)}</div>` : ""}<div class="fzh"${ZH}>${esc(v.zh)}</div>${v.ex ? `<div class="fex"><span lang="ja">${jpHTML(v.ex)}</span>${v.exzh ? `<small${ZH}>${v.kind === "m" ? noteHTML(v.exzh) : esc(v.exzh)}</small>` : ""}</div>` : ""}`;
@@ -6614,7 +6748,7 @@ function renderCards(){
       ${front}${backFace}
     </section>
     <div class="cbtns"><button class="btn alt" data-act="unknown">${tx("還不熟", "まだ")}</button><button class="btn" data-act="known">${tx("記住了", "覚えた")}</button></div>
-    <p class="kbd" style="text-align:center"><kbd>${tx("空白鍵", "スペース")}</kbd> ${tx("翻面", "めくる")}　<kbd>←</kbd> ${tx("還不熟", "まだ")}　<kbd>→</kbd> ${tx("記住了", "覚えた")}</p>`;
+    <p class="kbd cards-kbd"><kbd>${tx("空白鍵", "スペース")}</kbd> ${tx("翻面", "めくる")}　<kbd>←</kbd> ${tx("還不熟", "まだ")}　<kbd>→</kbd> ${tx("記住了", "覚えた")}</p>`;
 }
 function cardAnswer(knew){
   const v = deck.cards[deck.i]; if (!v) return;
@@ -6652,7 +6786,7 @@ function renderGrammar(keepFocus){
     if (box){ box.innerHTML = items || empty; cnt.textContent = `${list.length}/${GRAMMAR.length}`; return; }
   }
   $app.innerHTML = `${prefsHTML()}
-    <div class="qtop">${back()}<div class="qtitle">${tx("文法速查", "文法一覧")}</div><div class="qcount">${list.length}/${GRAMMAR.length}</div></div>
+    <div class="qtop"><h1 class="qtitle">${tx("文法速查", "文法一覧")}</h1><div class="qcount">${list.length}/${GRAMMAR.length}</div></div>
     <input class="search" type="search" id="gsearch" placeholder="${tx("搜尋文法、中文意思或例句", "文法・意味・例文で検索")}" value="${esc(gram.q)}" autocomplete="off">
     <div class="chips">${gcats().map(c => `<button class="chip" data-act="gcat" data-c="${c}" aria-pressed="${gram.cat === c}">${gcat(c)}</button>`).join("")}</div>
     <section class="sheet glist">${items || empty}</section>`;
@@ -6663,7 +6797,7 @@ function renderInfo(){
   view = "info"; $app.dataset.view = view; resetLook();
   const T = t => `<li><span lang="ja">${TYPES[t].name}</span>　${esc(L2(TYPES[t].d))}</li>`;
   $app.innerHTML = `${prefsHTML()}
-    <div class="qtop">${back()}<div class="qtitle">${tx("考試資訊", "試験情報")}</div></div>
+    <div class="qtop"><h1 class="qtitle">${tx("考試資訊", "試験情報")}</h1></div>
     <div class="info-col">
       <section class="sheet"><div class="sec-head">${tx(`${LV.label} 考試科目與時間`, `${LV.label} の試験科目と時間`)}</div>
         <table class="itable">
@@ -6677,13 +6811,13 @@ function renderInfo(){
           <tr><th>${tx("總分", "総合得点")}</th><td>${tx(`${LV.pass.total} 分以上（滿分 180）`, `${LV.pass.total} 点以上（180 点満点）`)}</td></tr>
           ${LV.pass.rows.map(r => `<tr><th lang="ja">${r[1]}</th><td>${tx(`至少 ${r[2]} 分（滿分 ${r[3]}）`, `${r[2]} 点以上（${r[3]} 点満点）`)}${r[4] ? `<small>${tx(r[4][0], r[4][1])}</small>` : ""}</td></tr>`).join("")}
         </table>
-        <div class="pad" style="border-top:1px solid var(--line)"><p>${tx("總分夠了但有一科低於基準分，仍然不合格；缺考任何一科也不合格。", "総合得点が足りていても、基準点に届かない区分が一つでもあれば不合格です。欠席した科目がある場合も不合格になります。")}</p></div>
+        <div class="pad info-note"><p>${tx("總分夠了但有一科低於基準分，仍然不合格；缺考任何一科也不合格。", "総合得点が足りていても、基準点に届かない区分が一つでもあれば不合格です。欠席した科目がある場合も不合格になります。")}</p></div>
         <p class="src">${tx("來源：", "出典：")}<a href="https://www.jlpt.jp/e/guideline/results.html" target="_blank" rel="noopener">jlpt.jp 認定結果</a></p>
       </section>
     </div>
     <div class="info-col">
       <section class="sheet"><div class="sec-head">${tx(`${LV.label} 題型`, `${LV.label} の問題形式`)}</div>
-        ${LV.exam.map(([name, , secs], i) => `<div class="pad" style="${i ? "padding:0 16px" : "padding-bottom:0"}"><b lang="ja">${name}</b></div><ol class="types">${secs.flatMap(x => SEC_TYPES[x]).map(T).join("")}</ol>`).join("")}
+        ${LV.exam.map(([name, , secs]) => `<b class="types-h" lang="ja">${name}</b><ol class="types">${secs.flatMap(x => SEC_TYPES[x]).map(T).join("")}</ol>`).join("")}
         <p class="src">${tx("每種題型的題數每次可能略有不同，以當天試題為準。", "各問題の数は回によって多少変わることがあります。")}</p>
       </section>
       <section class="sheet"><div class="sec-head">${tx("台灣考區公告", "台湾会場のお知らせ")}<small>${tx("查核", "確認日")} ${EXAM_CHECKED}</small></div>
