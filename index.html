@@ -5255,13 +5255,19 @@ const GRAMMAR_SRC = `
 /* ================= Setup ================= */
 /* Test sessions the site counts down to (Taiwan time); start null = date not announced yet.
    The day after a test the home page moves on to the next session. Add its date (and its ticket note) once LTTC or jlpt.jp publishes it.
-   label: info page, band: masthead, short: small tags, ticket: the 准考證 line of the checklist. */
+   label: info page, band: masthead, short: small tags, ticket: the 准考證 line of the checklist,
+   result: when that session's scores come out, apply: that session's registration period (both on the info page). */
 const EXAMS = [
   {key:"2026-12", start:new Date("2026-12-06T00:00:00+08:00"), label:["2026/12/6（日）","2026年12月6日（日）"], band:["2026/12/6（日）","2026年12月6日（日）"], short:["12/6","12/6"], round:["第 2 回","第2回"],
-   ticket:["台灣考區 11/16 已用平信郵簡寄出；還沒收到就打 LTTC (02) 2365-5050 問","台湾会場は 11/16 に普通郵便で発送済み。届いていなければ LTTC (02) 2365-5050 へ"]},
-  {key:"2027-1", start:null, label:["2027 年第 1 回（往年在 7 月，日期待公布）","2027年第1回（例年7月、日程未発表）"], band:["2027 年第 1 回","2027年第1回"], short:["2027","2027"], round:["",""]}
+   ticket:["台灣考區 11/16 已用平信郵簡寄出；還沒收到就打 LTTC (02) 2365-5050 問","台湾会場は 11/16 に普通郵便で発送済み。届いていなければ LTTC (02) 2365-5050 へ"],
+   result:["LTTC 預定 2027 年 1 月下旬開放網路查詢；成績單預定 3 月中旬由日方送來，再掛號寄給考生。確切日期以 LTTC 公告為準。","LTTC は 2027年1月下旬にオンラインで公開予定。成績証明書は3月中旬に日本側から届いた後、書留で郵送。正確な日程は LTTC の発表のとおり。"]},
+  {key:"2027-1", start:new Date("2027-07-04T00:00:00+08:00"), label:["2027/7/4（日）","2027年7月4日（日）"], band:["2027/7/4（日）","2027年7月4日（日）"], short:["7/4","7/4"], round:["第 1 回","第1回"],
+   apply:["2027 年第 1 回的報名期間還沒公布（2026 年第 1 回是 3/16～3/31），以 LTTC 公告為準。","2027年第1回の申込期間は未発表です（2026年第1回は 3/16〜3/31）。LTTC の発表を確認。"]},
+  {key:"2027-2", start:null, label:["2027 年第 2 回（往年在 12 月，日期待公布）","2027年第2回（例年12月、日程未発表）"], band:["2027 年第 2 回","2027年第2回"], short:["2027","2027"], round:["",""]}
 ];
-const EXAM_CHECKED = "2026/11/22";
+const EXAM_CHECKED = "2026/12/25";
+const RESULT_DEFAULT = ["查詢方式和日期以 LTTC 公告為準。","確認方法と日程は LTTC の発表のとおり。"];
+const APPLY_DEFAULT = ["報名期間和考試日期公布後，以 LTTC 公告為準。","申込期間と試験日は LTTC の発表を確認。"];
 const TICKET_DEFAULT = ["寄送日期以 LTTC 公告為準；考前一週還沒收到就打 LTTC (02) 2365-5050 問","発送日は LTTC の発表のとおり。試験一週間前までに届かなければ LTTC (02) 2365-5050 へ"];
 /* inst/desc are [中文, 日本語]; name is the official Japanese name of the item type. Each level has its own list (問題 numbers differ). */
 const TYPES_N4 = {
@@ -6829,11 +6835,12 @@ function renderInfo(){
         </div>` : `<div class="pad">
           <p class="warnbox">${tx("<b>小心詐騙：</b>LTTC 管理的日檢網站 2026/11/11 確認遭第三方未經授權存取（國際交流基金會 11/19 公告）。接到要你提供帳號密碼、操作 ATM 或點不明連結的電話、簡訊、Email，都不要理。",
             "<b>詐欺に注意：</b>LTTC が運営する JLPT サイトで 2026/11/11 に第三者による不正アクセスが確認されました（国際交流基金 11/19 発表）。アカウントやパスワードを聞いたり、ATM の操作や不明なリンクのクリックを求めたりする電話・SMS・メールには応じないでください。")}</p>
-          <p>${tx("12/6 考試的成績：查詢方式和日期以 LTTC 公告為準。", "12/6 の試験結果：確認方法と日程は LTTC の発表のとおり。")}</p>
-          <p>${tx("下一次報名：報名期間和考試日期公布後，以 LTTC 公告為準。", "次回の申込：申込期間と試験日は LTTC の発表を確認。")}</p>
+          <p>${tx(`${pastExam().short[0]} 考試的成績：`, `${pastExam().short[1]} の試験結果：`)}${L2(pastExam().result || RESULT_DEFAULT)}</p>
+          <p>${tx("下一次報名：", "次回の申込：")}${L2(curExam().apply || APPLY_DEFAULT)}</p>
+          <p>${tx("官方網站：jlpt.tw 維修中；jlpt.jp 在 2026/11/25 發現未經授權存取的跡象，也暫時關閉。這頁的來源連結可能暫時看不到內容。", "公式サイト：jlpt.tw はメンテナンス中、jlpt.jp も 2026/11/25 に不正アクセスの痕跡が見つかり、一時閉鎖中です。出典のリンクは一時的に見られないことがあります。")}</p>
           <p>${tx("聯絡 LTTC：(02) 2365-5050（週一至週五上班時間）、jlpt@lttc.ntu.edu.tw。", "問い合わせ：LTTC (02) 2365-5050（平日の業務時間）、jlpt@lttc.ntu.edu.tw")}</p>
         </div>`}
-        <p class="src">${tx("來源：", "出典：")}<a href="https://www.jlpt.tw/" target="_blank" rel="noopener">jlpt.tw</a>、<a href="https://www.jpf.go.jp/j/information/2026/notice_20261119.html" target="_blank" rel="noopener">${tx("國際交流基金會公告（2026/11/19）", "国際交流基金のお知らせ（2026/11/19）")}</a></p>
+        <p class="src">${tx("來源：", "出典：")}<a href="https://www.jlpt.tw/" target="_blank" rel="noopener">jlpt.tw</a>、<a href="https://www.jpf.go.jp/j/information/2026/notice_20261119.html" target="_blank" rel="noopener">${tx("國際交流基金會公告（2026/11/19）", "国際交流基金のお知らせ（2026/11/19）")}</a>、<a href="https://www.jpf.go.jp/j/information/2026/notice_jlpt20261127.html" target="_blank" rel="noopener">${tx("官網暫時關閉公告（2026/11/27）", "公式サイト一時閉鎖のお知らせ（2026/11/27）")}</a></p>
       </section>
     </div>`;
   window.scrollTo(0,0);
