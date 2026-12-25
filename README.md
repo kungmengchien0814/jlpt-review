@@ -114,7 +114,7 @@ JLPT 日本語能力試驗的考前練習網站，原本為了準備 2026/12/6�
 
 檢查腳本放在 `notes/tools/`（只在本機）：`checkall.js` 檢查五個級數的格式、選項數、標記、假名和 id，`coverall.js` 用頁面自己的字典跑一遍所有日文，`dbg.js` 看某句話怎麼斷詞，`assemble.py` 把分段寫的題庫組成 `levels/*.js`，`dictadd.py` 把新詞條加進 `JDICT_SRC`，`deficit.js` 算每種題型還差幾題才夠連考兩次模考，`blind.js`／`blindcheck.js` 印出不含答案的題目、再對答案，`double-mock.browser.js` 貼到頁面裡實測連考兩次有沒有重複題。
 
-畫面檢查（先開本機預覽 8940，會另開一個看不見的 Chrome）：`regress.mjs functions`（按遍所有按鈕，135 項）、`regress.mjs grading n4,n1`（每題答對、答錯、中日文各一次）、`regress.mjs mocks`（連考兩次）、`probe.mjs n4`（18 個畫面 × 20 種寬度有沒有超出或被切掉）、`contrast.mjs`（文字對比）、`shot.mjs`（截圖）。2026-12-24 補的 146 題原稿和產生工具在 `notes/bank2/`（改題目：改 `<級數>.js` → `build.js` → `splice.js`；N5、N2、N1 再跑 `assemble.py`）。
+畫面檢查（先開本機預覽 8940，會另開一個看不見的 Chrome）：`regress.mjs functions`（按遍所有按鈕，加上每次考試前、當天、隔天的畫面，共 145 項）、`regress.mjs grading n4,n1`（每題答對、答錯、中日文各一次）、`regress.mjs mocks`（連考兩次）、`probe.mjs n4`（20 個畫面 × 20 種寬度有沒有超出或被切掉，包含考試日期還沒公布時的樣子）、`contrast.mjs`（文字對比）、`shot.mjs`（截圖）。`offline.mjs` 不用開預覽：先存舊題庫、再存新題庫，然後真的斷線，確認題數是新的、錯題本沒有少；最後用修正前的 `sw.js` 對照，一定要測得出錯才算通過。改 `sw.js` 或 `levels/*.js` 之後要跑。2026-12-24 補的 146 題原稿和產生工具在 `notes/bank2/`（改題目：改 `<級數>.js` → `build.js` → `splice.js`；N5、N2、N1 再跑 `assemble.py`）。
 
 ## 本機儲存（localStorage）
 
