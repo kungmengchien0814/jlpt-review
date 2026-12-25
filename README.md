@@ -128,11 +128,13 @@ key `jlpt-n4-review-v1`：作答統計 `stats`、錯題 `wrong`、單字卡「�
 
 ## 本機預覽
 
+在這個 repo 的資料夾裡執行：
+
 ```powershell
-python -m http.server 8940 --bind 127.0.0.1 --directory D:/Claude/Claude-work/jlpt-review
+python -m http.server 8940 --bind 127.0.0.1
 ```
 
-然後打開 <http://127.0.0.1:8940/>。根目錄 `.claude/launch.json` 也有 `jlpt-review` 設定。
+然後打開 <http://127.0.0.1:8940/>。
 
 ## 資料來源
 
@@ -151,8 +153,8 @@ python -m http.server 8940 --bind 127.0.0.1 --directory D:/Claude/Claude-work/jl
 
 GitHub Pages：公開 repo `kungmengchien0814/jlpt-review`（main 分支根目錄），網址 `https://kungmengchien.uk/jlpt-review/`（由使用者站台的自訂網域自動帶出，經過 Cloudflare；**不要**在這個 repo 加 CNAME）。`og:url`、`og:image`、`canonical`、`404.html` 都已寫這個路徑，改網址要一起改。
 
-推送前：改了 `levels/*.js` 就換 `DATA_V`；改了圖示或 og 圖就換 `index.html` 裡的 `?v=`；改了 `sw.js` 的快取清單就換它的 `VERSION`；考試日期公布後更新 `EXAMS`。推送成功後等部署：
+推送前：改了 `levels/*.js` 就換 `DATA_V`；改了圖示或 og 圖就換 `index.html` 裡的 `?v=`；改了 `sw.js` 的快取清單就換它的 `VERSION`；考試日期公布後更新 `EXAMS`。推送成功後等部署（這個腳本放在上一層資料夾的 `scripts/`，不在 repo 裡）：
 
 ```bash
-bash D:/Claude/Claude-work/scripts/wait-for-portfolio-deploy.sh <版本> 300 https://kungmengchien.uk/jlpt-review/
+bash ../scripts/wait-for-portfolio-deploy.sh <版本> 300 https://kungmengchien.uk/jlpt-review/
 ```
