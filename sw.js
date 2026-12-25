@@ -1,5 +1,6 @@
 /* Offline copy of the site. Network first, so a new deploy shows on the next load;
-   the saved copy is only used when there is no connection. Level files (levels/*.js) are saved the first time they load.
+   the saved copy is only used when there is no connection. Level files (levels/*.js) are saved the first time they load;
+   saving a new ?v= of a file removes the older ones, so an outdated question bank is never served offline.
    Bump VERSION when the list below changes; old copies are deleted when the new worker starts. */
 const VERSION = "20261124a";
 const CACHE = "jlpt-review-" + VERSION;
@@ -18,10 +19,16 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(req).then(res => {
-      if (res.ok && res.type === "basic"){ const copy = res.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put(req, copy))); }
+      if (res.ok && res.type === "basic"){ const copy = res.clone(); e.waitUntil(caches.open(CACHE).then(c => keep(c, req, copy))); }
       return res;
-    }).catch(() => caches.match(req, {ignoreSearch: true})
+    }).catch(() => caches.match(req)
+      .then(hit => hit || caches.match(req, {ignoreSearch: true}))
       .then(hit => hit || (req.mode === "navigate" ? caches.match("./") : undefined))
       .then(hit => hit || Response.error()))
   );
 });
+async function keep(c, req, res){
+  const path = new URL(req.url).pathname;
+  for (const k of await c.keys()) if (k.url !== req.url && new URL(k.url).pathname === path) await c.delete(k);
+  await c.put(req, res);
+}
